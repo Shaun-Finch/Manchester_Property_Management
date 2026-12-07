@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shaun-finch.github.io/Manchester_Property_Management/sitemap.xml
