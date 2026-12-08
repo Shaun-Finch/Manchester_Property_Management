@@ -126,7 +126,7 @@ a:hover { color: var(--green-dark); }
 .card p:last-child { margin-bottom: 0; }
 .trade { display: flex; gap: 1rem; align-items: flex-start; }
 .trade-icon { flex: none; width: 3rem; height: 3rem; border-radius: 10px; background: var(--green-tint); color: var(--green); display: grid; place-items: center; }
-.trade-icon svg { width: 1.6rem; height: 1.6rem; }
+.trade-icon { font-size: 1.6rem; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
 .trade p { color: var(--mute); }
 .why .card { border-top: 4px solid var(--green); }
 .why p { color: var(--mute); }
