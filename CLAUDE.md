@@ -69,12 +69,15 @@ When real values arrive, set them in `config.js`. It's also worth replacing the 
 
   | Token | Colour | Use |
   |---|---|---|
-  | `--paper` | `#FAF7F0` | warm white background |
-  | `--green` | `#1F4D3A` | deep green |
+  | `--paper` | `#FFFFFF` | white background |
+  | `--brand` | `#C2410C` | orange: buttons and accents, white text passes AA |
+  | `--brand-tint` | `#FFF1E8` | soft orange panels |
+  | `--ink` | `#141414` | black: the Q logo and the quote section |
   | `--charcoal` | `#2B2D2F` | text |
   | `--mute` | `#55595D` | secondary text |
   | `--focus` | `#B26A00` | focus ring |
 
+- Logo: a clean black "Q". The favicon is the black Q on a white rounded square.
 - Fonts: Barlow for headings and DM Sans for text. Both are self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
 - Mobile first. The phone action stays easy to reach: the header Call button plus a sticky bar on phones.
 - Accessibility: tap targets of at least 44px, visible labels, visible focus states and WCAG AA contrast.
