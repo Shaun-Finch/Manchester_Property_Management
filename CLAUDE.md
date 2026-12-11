@@ -69,13 +69,18 @@ When real values arrive, set them in `config.js`. It's also worth replacing the 
 
   | Token | Colour | Use |
   |---|---|---|
-  | `--paper` | `#FAF7F0` | warm white background |
-  | `--green` | `#1F4D3A` | deep green |
+  | `--paper` | `#FFFFFF` | white background |
+  | `--brand` | `#C2410C` | orange: buttons and accents, white text passes AA |
+  | `--brand-tint` | `#FFF1E8` | soft orange panels |
+  | `--ink` | `#141414` | black: the Q logo and the quote section |
   | `--charcoal` | `#2B2D2F` | text |
   | `--mute` | `#55595D` | secondary text |
   | `--focus` | `#B26A00` | focus ring |
 
-- Fonts: Barlow for headings and DM Sans for text. Both are self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
+- Logo: a clean black "Q". The favicon is the black Q on a white rounded square.
+- Corners: square (90°) on every box, button and field. `--radius` is 0. Only the numbered step markers are round.
+- Trades strip: the four trades sit in a thin bar under the header, so they show without scrolling.
+- Fonts: Montserrat for headings and Open Sans for text. Both are self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
 - Mobile first. The phone action stays easy to reach: the header Call button plus a sticky bar on phones.
 - Accessibility: tap targets of at least 44px, visible labels, visible focus states and WCAG AA contrast.
 

@@ -37,9 +37,9 @@ Then find and replace the same placeholders in `index.html` and `privacy.html`, 
 
 Until then, the form opens the customer's email app with their request filled in, addressed to `enquiryEmail`.
 
-## Add the photo
+## Hero photo
 
-`index.html` has a marked photo slot in the hero. Use your own photo of a working commercial interior, or one you're licensed to use. Save it as `img/hero.jpg`, about 1200 × 900, and swap the placeholder for the `<figure>` shown in the comment there. Add a credit if the licence asks for one.
+The hero image is `img/hero.jpg`. To change it, replace that file, keeping a 4:3 shape and ideally at least 1200 × 900, then update the `width`, `height` and `alt` on the `<img>` in `index.html`. Use only your own photos or ones you're licensed to use, and add a credit if the licence asks for one.
 
 ## Turn on GitHub Pages
 
