@@ -48,18 +48,24 @@ The hero image is `img/hero.jpg`. To change it, replace that file, keeping a 4:3
 3. Set **Branch** to `main`, set the folder to `/ (root)`, then click **Save**.
 4. After a minute or two, the site is live at https://shaun-finch.github.io/Manchester_Property_Management/
 
-## Connect a custom domain later
+## Domain: quarterfix.uk
 
-1. Buy the domain, e.g. from Namecheap, Cloudflare or 123-reg.
-2. At your domain provider, add four `A` records for the main domain pointing to:
+The site's address is https://quarterfix.uk/. The `CNAME` file in the repo tells GitHub Pages to serve the site there.
+
+To make it work, at your domain provider:
+
+1. Add four `A` records for `quarterfix.uk` (host `@`) pointing to:
    - `185.199.108.153`
    - `185.199.109.153`
    - `185.199.110.153`
    - `185.199.111.153`
+2. Optionally, add four `AAAA` records for `@` pointing to:
+   - `2606:50c0:8000::153`
+   - `2606:50c0:8001::153`
+   - `2606:50c0:8002::153`
+   - `2606:50c0:8003::153`
 3. Add a `CNAME` record for `www` pointing to `shaun-finch.github.io`.
-4. In **Settings > Pages > Custom domain**, enter the domain and click **Save**.
-5. Once the DNS check passes, tick **Enforce HTTPS**. This can take up to 24 hours.
-6. Replace `https://shaun-finch.github.io/Manchester_Property_Management/` with your domain in:
-   - the `<head>` tags of `index.html` and `privacy.html`
-   - `sitemap.xml`
-   - `robots.txt`
+4. On GitHub, go to **Settings > Pages**. Check **Custom domain** shows `quarterfix.uk` and the DNS check passes.
+5. Tick **Enforce HTTPS**. The certificate can take up to 24 hours.
+
+The old address, https://shaun-finch.github.io/Manchester_Property_Management/, redirects to the new one.
