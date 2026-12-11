@@ -1,10 +1,11 @@
 /* Quarterfix: shared stylesheet. Mobile first. */
 
-@font-face { font-family: "Barlow"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/barlow-latin-600-normal.woff2") format("woff2"); }
-@font-face { font-family: "Barlow"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/barlow-latin-700-normal.woff2") format("woff2"); }
-@font-face { font-family: "DM Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/dm-sans-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "DM Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/dm-sans-latin-500-normal.woff2") format("woff2"); }
-@font-face { font-family: "DM Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/dm-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/montserrat-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/montserrat-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/open-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-weight: 500; font-style: normal; font-display: swap; src: url("../fonts/open-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/open-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/open-sans-latin-700-normal.woff2") format("woff2"); }
 
 :root {
   /* Colour tokens */
@@ -25,9 +26,9 @@
   --todo-bg: #FFF1A8;     /* visible placeholders */
   --todo-ink: #4A3800;
 
-  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-head: "Barlow", "DM Sans", system-ui, sans-serif;
-  --radius: 10px;
+  --font-body: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Montserrat", "Open Sans", system-ui, sans-serif;
+  --radius: 0;  /* square corners everywhere */
   --wrap: 70rem;
   --gutter: 1rem;
 }
@@ -41,22 +42,22 @@ body {
   color: var(--charcoal); background: var(--paper);
 }
 img, svg { max-width: 100%; height: auto; display: block; }
-h1, h2, h3 { font-family: var(--font-head); color: var(--charcoal); line-height: 1.12; margin: 0 0 0.5em; letter-spacing: -0.01em; }
-h1 { font-size: clamp(2.1rem, 8vw, 3.6rem); font-weight: 700; }
-h2 { font-size: clamp(1.65rem, 5vw, 2.4rem); font-weight: 700; }
-h3 { font-size: 1.3rem; font-weight: 600; }
+h1, h2, h3 { font-family: var(--font-head); color: var(--charcoal); line-height: 1.12; margin: 0 0 0.5em; letter-spacing: -0.02em; }
+h1 { font-size: clamp(1.9rem, 7vw, 3.1rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 4.6vw, 2.15rem); font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 600; }
 p { margin: 0 0 1em; }
 ul, ol { margin: 0 0 1em; padding-left: 1.25rem; }
 a { color: var(--brand); text-underline-offset: 0.18em; }
 a:hover { color: var(--brand-dark); }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 0; }
 [id] { scroll-margin-top: 4.75rem; }
 
 .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-.skip-link { position: absolute; left: -999px; top: 0.5rem; z-index: 100; background: var(--brand); color: #fff; padding: 0.6rem 1rem; border-radius: 6px; }
+.skip-link { position: absolute; left: -999px; top: 0.5rem; z-index: 100; background: var(--brand); color: #fff; padding: 0.6rem 1rem; border-radius: 0; }
 .skip-link:focus { left: 0.5rem; color: #fff; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.todo { background: var(--todo-bg); color: var(--todo-ink); padding: 0.05em 0.35em; border-radius: 4px; font-weight: 700; font-size: 0.95em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.todo { background: var(--todo-bg); color: var(--todo-ink); padding: 0.05em 0.35em; border-radius: 0; font-weight: 700; font-size: 0.95em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
 /* ---------- Header ---------- */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--line); }
@@ -66,14 +67,23 @@ a:hover { color: var(--brand-dark); }
 .brand:hover { color: var(--charcoal); }
 .site-nav { display: none; }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; }
-.site-nav a { display: block; padding: 0.5rem 0.75rem; border-radius: 8px; text-decoration: none; color: var(--charcoal); font-weight: 500; }
+.site-nav a { display: block; padding: 0.5rem 0.75rem; border-radius: 0; text-decoration: none; color: var(--charcoal); font-weight: 500; }
 .site-nav a:hover { background: var(--brand-tint); color: var(--brand-dark); }
 .header-call { min-height: 44px; padding: 0.5rem 0.9rem; font-size: 0.98rem; }
+
+/* ---------- Trades strip (second header) ---------- */
+.trade-bar { background: var(--soft); border-bottom: 1px solid var(--line); }
+.trade-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.trade-list li { display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0.55rem 0.15rem; text-align: center; }
+.trade-list li + li { border-left: 1px solid var(--line); }
+.trade-icon { flex: none; width: 2rem; height: 2rem; background: var(--brand-tint); display: grid; place-items: center; font-size: 1.15rem; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+.trade-text strong { display: block; font-family: var(--font-head); font-weight: 700; font-size: 0.8rem; color: var(--charcoal); line-height: 1.2; }
+.trade-eg, .trade-more { display: none; }
 
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-  min-height: 52px; padding: 0.8rem 1.35rem; border-radius: var(--radius);
+  min-height: 52px; padding: 0.8rem 1.35rem; border-radius: 0;
   font: inherit; font-weight: 700; line-height: 1.2; text-decoration: none; text-align: center;
   border: 2px solid transparent; cursor: pointer;
 }
@@ -112,9 +122,9 @@ a:hover { color: var(--brand-dark); }
 
 /* Photo slot */
 .photo { margin: 0; }
-.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
 .photo-placeholder {
-  aspect-ratio: 4 / 3; border-radius: 14px; border: 2px dashed #F0A57A;
+  aspect-ratio: 4 / 3; border-radius: 0; border: 2px dashed #F0A57A;
   background: repeating-linear-gradient(135deg, var(--brand-tint) 0 14px, #FFF8F3 14px 28px);
   display: grid; place-items: center; padding: 1.5rem; text-align: center; color: var(--brand-dark);
 }
@@ -123,19 +133,15 @@ a:hover { color: var(--brand-dark); }
 
 /* Trade cards */
 .grid { display: grid; gap: 1rem; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 1.25rem; }
 .card h3 { margin-bottom: 0.3rem; }
 .card p:last-child { margin-bottom: 0; }
-.trade { display: flex; gap: 1rem; align-items: flex-start; }
-.trade-icon { flex: none; width: 3rem; height: 3rem; border-radius: 10px; background: var(--brand-tint); color: var(--brand); display: grid; place-items: center; }
-.trade-icon { font-size: 1.6rem; line-height: 1; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
-.trade p { color: var(--mute); }
 .why .card { border-top: 4px solid var(--brand); }
 .why p { color: var(--mute); }
 
 /* Steps */
 .steps { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 1rem; counter-reset: step; }
-.steps li { position: relative; margin: 0; padding: 1.25rem 1.25rem 1.25rem 4.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); counter-increment: step; }
+.steps li { position: relative; margin: 0; padding: 1.25rem 1.25rem 1.25rem 4.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 0; counter-increment: step; }
 .steps li::before {
   content: counter(step); position: absolute; left: 1.25rem; top: 1.15rem; width: 2.3rem; height: 2.3rem;
   border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center;
@@ -143,13 +149,13 @@ a:hover { color: var(--brand-dark); }
 }
 .steps h3 { margin-bottom: 0.25rem; }
 .steps p { margin: 0; color: var(--mute); }
-.note { background: var(--brand-tint); border-left: 4px solid var(--brand); border-radius: 8px; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
+.note { background: var(--brand-tint); border-left: 4px solid var(--brand); border-radius: 0; padding: 1rem 1.1rem; margin: 0 0 1.5rem; }
 .note p:last-child { margin: 0; }
 
 /* Example quote */
-.quote-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.quote-card { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 1.25rem; }
 .quote-card h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.quote-card .tag { font-family: var(--font-body); font-size: 0.8rem; font-weight: 700; color: var(--brand); background: var(--brand-tint); border-radius: 999px; padding: 0.15rem 0.6rem; }
+.quote-card .tag { font-family: var(--font-body); font-size: 0.8rem; font-weight: 700; color: var(--brand); background: var(--brand-tint); border-radius: 0; padding: 0.15rem 0.6rem; }
 .quote-lines { width: 100%; border-collapse: collapse; margin: 0.5rem 0 0.75rem; font-size: 1rem; }
 .quote-lines th, .quote-lines td { text-align: left; padding: 0.7rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .quote-lines th { font-weight: 500; }
@@ -166,7 +172,7 @@ a:hover { color: var(--brand-dark); }
 
 /* ---------- Quote form ---------- */
 .contact-grid { display: grid; gap: 1.5rem; }
-.form { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.25rem; color: var(--charcoal); }
+.form { background: var(--surface); border: 1px solid var(--line); border-radius: 0; padding: 1.25rem; color: var(--charcoal); }
 .form h3 { font-size: 1.15rem; }
 .form-intro { color: var(--mute); }
 .field { margin-bottom: 1.15rem; }
@@ -175,13 +181,13 @@ a:hover { color: var(--brand-dark); }
 .optional { font-weight: 400; color: var(--mute); }
 input[type="text"], input[type="email"], input[type="tel"], select, textarea {
   width: 100%; font: inherit; color: var(--charcoal); background: #fff;
-  border: 1.5px solid var(--field); border-radius: 8px; padding: 0.7rem 0.8rem; min-height: 50px;
+  border: 1.5px solid var(--field); border-radius: 0; padding: 0.7rem 0.8rem; min-height: 50px;
 }
 textarea { min-height: 7.5rem; resize: vertical; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--charcoal); }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .options { display: grid; gap: 0.5rem; }
-.option { display: flex; gap: 0.65rem; align-items: flex-start; padding: 0.7rem 0.8rem; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer; font-weight: 500; }
+.option { display: flex; gap: 0.65rem; align-items: flex-start; padding: 0.7rem 0.8rem; border: 1.5px solid var(--line); border-radius: 0; background: var(--paper); cursor: pointer; font-weight: 500; }
 .option:has(input:checked) { border-color: var(--brand); background: var(--brand-tint); }
 .option input { width: 1.25rem; height: 1.25rem; margin: 0.15rem 0 0; flex: none; accent-color: var(--brand); }
 [aria-invalid="true"] { border-color: var(--error) !important; }
@@ -189,14 +195,14 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .error-msg::before { content: "! "; }
 .hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .form .btn { width: 100%; }
-.scope-msg { border-radius: 8px; padding: 0.9rem 1rem; margin: 0 0 1.15rem; }
+.scope-msg { border-radius: 0; padding: 0.9rem 1rem; margin: 0 0 1.15rem; }
 .scope-msg p:last-child { margin: 0; }
 .scope-msg.stop { background: #FBEDEB; border-left: 4px solid var(--error); }
 .scope-msg.review { background: var(--brand-tint); border-left: 4px solid var(--brand); }
 .form-small { font-size: 0.93rem; color: var(--mute); margin: 0.9rem 0 0; }
 .form-status { margin: 1rem 0 0; }
 .form-status:empty { display: none; }
-.status-box { border-radius: 8px; padding: 1rem 1.1rem; }
+.status-box { border-radius: 0; padding: 1rem 1.1rem; }
 .status-box p:last-child { margin: 0; }
 .status-box.ok { background: var(--brand-tint); border-left: 4px solid var(--brand); }
 .status-box.err { background: #FBEDEB; border-left: 4px solid var(--error); }
@@ -210,7 +216,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .contact-list li { margin: 0 0 1rem; }
 .contact-list .label { display: block; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FDBA8C; }
 .contact-list a, .contact-list span.value { font-size: 1.15rem; font-weight: 700; color: #fff; word-break: break-word; }
-.panel-box { border: 1px solid rgba(255, 255, 255, 0.25); border-radius: var(--radius); padding: 1rem 1.1rem; }
+.panel-box { border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 0; padding: 1rem 1.1rem; }
 .panel-box h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
 .panel-box p:last-child { margin: 0; }
 .section-dark .todo { color: var(--todo-ink); }
@@ -242,6 +248,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .options-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .options-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form { padding: 1.75rem; }
+  .trade-list li { flex-direction: row; justify-content: center; gap: 0.6rem; padding: 0.7rem 0.5rem; }
+  .trade-text strong { font-size: 0.95rem; }
 }
 
 @media (min-width: 64rem) {
@@ -257,4 +265,9 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .site-nav { display: block; }
   .action-bar { display: none; }
   .site-footer { padding-bottom: 2rem; }
+  .trade-list li { justify-content: flex-start; align-items: flex-start; text-align: left; padding: 0.8rem 1rem; }
+  .trade-list li:first-child { padding-left: 0; }
+  .trade-icon { width: 2.25rem; height: 2.25rem; font-size: 1.25rem; }
+  .trade-eg { display: block; font-size: 0.85rem; color: var(--mute); line-height: 1.35; margin-top: 0.1rem; }
+  .trade-more { display: block; margin: 0; padding: 0 0 0.6rem; font-size: 0.85rem; color: var(--mute); }
 }

@@ -78,7 +78,9 @@ When real values arrive, set them in `config.js`. It's also worth replacing the 
   | `--focus` | `#B26A00` | focus ring |
 
 - Logo: a clean black "Q". The favicon is the black Q on a white rounded square.
-- Fonts: Barlow for headings and DM Sans for text. Both are self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
+- Corners: square (90°) on every box, button and field. `--radius` is 0. Only the numbered step markers are round.
+- Trades strip: the four trades sit in a thin bar under the header, so they show without scrolling.
+- Fonts: Montserrat for headings and Open Sans for text. Both are self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
 - Mobile first. The phone action stays easy to reach: the header Call button plus a sticky bar on phones.
 - Accessibility: tap targets of at least 44px, visible labels, visible focus states and WCAG AA contrast.
 
