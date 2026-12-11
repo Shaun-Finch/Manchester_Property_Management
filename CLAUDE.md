@@ -1,15 +1,15 @@
 # Rules for working on this site
 
-This is the website for Tendwell, which coordinates commercial repairs in Manchester city centre, starting in the Northern Quarter. It's a static site on GitHub Pages: plain HTML, CSS and a little vanilla JavaScript, with no framework and no build step.
+This is the website for Quarterfix, which coordinates commercial repairs in Manchester city centre, starting in the Northern Quarter. It's a static site on GitHub Pages: plain HTML, CSS and a little vanilla JavaScript, with no framework and no build step.
 
 The site is one focused landing page (`index.html`), plus `privacy.html` and `404.html`. Its aim is that a busy manager can call about a job, or send a useful quote request, in under two minutes.
 
 ## What the business does
 
 - **Customers:** office and facilities managers, commercial landlords, and whoever is responsible for a shop, barbershop, salon, bar or café.
-- **How a job runs:** Tendwell finds an available local tradesperson, agrees the scope, price and visit with the customer, arranges access and follows up. It then sends the customer one itemised invoice and pays the trade.
-- **Our role:** always describe Tendwell as the coordinator. The tradesperson carries out the repair.
-- **Quotes:** each quote shows the trade cost, Tendwell's coordination fee and any VAT. Any call-out charge for an inspection visit is agreed before that visit is arranged.
+- **How a job runs:** Quarterfix finds an available local tradesperson, agrees the scope, price and visit with the customer, arranges access and follows up. It then sends the customer one itemised invoice and pays the trade.
+- **Our role:** always describe Quarterfix as the coordinator. The tradesperson carries out the repair.
+- **Quotes:** each quote shows the trade cost, Quarterfix's coordination fee and any VAT. Any call-out charge for an inspection visit is agreed before that visit is arranged.
 
 ## Hard rules
 
