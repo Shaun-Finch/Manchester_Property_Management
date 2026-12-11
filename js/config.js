@@ -2,9 +2,9 @@
 // Anything left as a [PLACEHOLDER] shows on the site highlighted in yellow.
 window.SITE_SETTINGS = {
   // Phone number as people should see it, e.g. "0161 123 4567"
-  phoneDisplay: "[PHONE NUMBER]",
+  phoneDisplay: "07999 115989",
   // The same number for the tap-to-call link, international format with no spaces, e.g. "+441611234567"
-  phoneDial: "",
+  phoneDial: "+447999115989",
 
   // Where new quote requests go (also used by the "email us instead" link)
   enquiryEmail: "[ENQUIRY EMAIL]",
