@@ -80,6 +80,12 @@ a:hover { color: var(--brand-dark); }
 .trade-text strong { display: block; font-family: var(--font-head); font-weight: 700; font-size: 0.8rem; color: var(--charcoal); line-height: 1.2; }
 .trade-eg, .trade-more { display: none; }
 
+/* ---------- The faff we take off your hands ---------- */
+.faff-list { list-style: none; margin: 1.5rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.faff-list li { display: grid; gap: 0.2rem; padding: 0.9rem 0 0.9rem 1rem; border-bottom: 1px solid var(--line); border-left: 4px solid var(--brand); background: var(--paper); padding-right: 1rem; }
+.faff-list strong { font-family: var(--font-head); font-weight: 700; color: var(--charcoal); }
+.faff-list span { color: var(--mute); }
+
 /* ---------- Buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
@@ -265,6 +271,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .site-nav { display: block; }
   .action-bar { display: none; }
   .site-footer { padding-bottom: 2rem; }
+  .faff-list li { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 1.5rem; align-items: baseline; padding: 1rem 1.25rem; }
   .trade-list li { justify-content: flex-start; align-items: flex-start; text-align: left; padding: 0.8rem 1rem; }
   .trade-list li:first-child { padding-left: 0; }
   .trade-icon { width: 2.25rem; height: 2.25rem; font-size: 1.25rem; }
