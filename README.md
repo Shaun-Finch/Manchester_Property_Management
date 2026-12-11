@@ -1,6 +1,6 @@
-# Tendwell
+# Quarterfix
 
-Website for Tendwell, which coordinates commercial repairs in Manchester city centre, starting in the Northern Quarter. "Tendwell" is a working name.
+Website for Quarterfix, which coordinates commercial repairs in Manchester city centre, starting in the Northern Quarter.
 
 It's a static site: plain HTML, CSS and a little JavaScript, hosted on GitHub Pages. There's no build step. To preview it, run `python3 -m http.server` in this folder and open http://localhost:8000.
 

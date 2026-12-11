@@ -1,4 +1,4 @@
-// Tendwell: fills in contact settings, runs the quote form.
+// Quarterfix: fills in contact settings, runs the quote form.
 (function () {
   var S = window.SITE_SETTINGS || {};
   var isSet = function (v) { return typeof v === "string" && v.trim() !== "" && !/^\[.*\]$/.test(v.trim()); };
@@ -72,7 +72,7 @@
       rest.hidden = no;
       status.innerHTML = "";
       clearError(document.getElementById("f-scope"));
-      subject.value = unsure ? "Tendwell: scope enquiry (please review)" : "Tendwell: new quote request";
+      subject.value = unsure ? "Quarterfix: scope enquiry (please review)" : "Quarterfix: new quote request";
       reqType.value = unsure ? "Scope enquiry" : "Quote request";
       submit.textContent = unsure ? "Send scope enquiry" : "Send quote request";
     });
