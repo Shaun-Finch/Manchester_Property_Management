@@ -1,6 +1,6 @@
 # Quarterfix
 
-Website for Quarterfix, which coordinates commercial repairs in Manchester city centre, starting in the Northern Quarter.
+Website for Quarterfix, which coordinates commercial repairs for multi-site businesses in Manchester city centre and Salford, on a monthly retainer or pay-as-you-go.
 
 It's a static site: plain HTML, CSS and a little JavaScript, hosted on GitHub Pages. There's no build step. To preview it, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
@@ -10,17 +10,18 @@ Open `js/config.js` and replace the placeholders:
 
 | Setting | What to put |
 |---|---|
-| `phoneDisplay` | Phone number as people see it, e.g. `0161 123 4567` |
+| `phoneDisplay` | Your dedicated business number as people see it, e.g. `0161 123 4567` |
 | `phoneDial` | The same number for tap-to-call, e.g. `+441611234567` |
 | `enquiryEmail` | The inbox for new quote requests |
 | `customerEmail` | The inbox for existing customers: visits, invoices, complaints |
 | `hours` | Your confirmed contact hours |
-| `coordinationFee` | Your fee as shown on the example quote, or leave empty |
+| `coordinationFee` | Pay-as-you-go fee per job, with the £ sign, e.g. `£25` |
 | `formspreeId` | Your Formspree form ID (see below) |
 
 Then find and replace the same placeholders in `index.html` and `privacy.html`, so search engines and people without JavaScript see the real details too:
 
-- `[PHONE NUMBER]`
+- `[BUSINESS NUMBER]`
+- `£[FEE]`
 - `tel:PHONE_NUMBER`
 - `[ENQUIRY EMAIL]`
 - `ENQUIRY_EMAIL`

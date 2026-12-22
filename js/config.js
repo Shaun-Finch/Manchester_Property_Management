@@ -1,10 +1,10 @@
 // Site settings: change these values when you have the real details.
 // Anything left as a [PLACEHOLDER] shows on the site highlighted in yellow.
 window.SITE_SETTINGS = {
-  // Phone number as people should see it, e.g. "0161 123 4567"
-  phoneDisplay: "07999 115989",
+  // Dedicated business line as people should see it, e.g. "0161 123 4567". Not a personal mobile.
+  phoneDisplay: "[BUSINESS NUMBER]",
   // The same number for the tap-to-call link, international format with no spaces, e.g. "+441611234567"
-  phoneDial: "+447999115989",
+  phoneDial: "",
 
   // Where new quote requests go (also used by the "email us instead" link)
   enquiryEmail: "[ENQUIRY EMAIL]",
@@ -14,7 +14,7 @@ window.SITE_SETTINGS = {
   // When you answer the phone and reply to enquiries, e.g. "Monday to Friday, 8am to 6pm"
   hours: "[CONFIRMED CONTACT HOURS]",
 
-  // Your coordination fee as you want it shown on the example quote, e.g. "£25 per job".
+  // Pay-as-you-go coordination fee per job, including the £ sign, e.g. "£25". Shown on the pricing card.
   // Leave empty until it's decided.
   coordinationFee: "",
 

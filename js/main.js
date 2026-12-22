@@ -40,7 +40,7 @@
   }
   function link(href, text) { var a = el("a", "", text); a.href = href; return a; }
   function phoneLink() { return isSet(S.phoneDial) ? "tel:" + S.phoneDial.replace(/\s+/g, "") : "tel:PHONE_NUMBER"; }
-  function phoneText() { return isSet(S.phoneDisplay) ? S.phoneDisplay : "[PHONE NUMBER]"; }
+  function phoneText() { return isSet(S.phoneDisplay) ? S.phoneDisplay : "[BUSINESS NUMBER]"; }
   function emailText() { return isSet(S.enquiryEmail) ? S.enquiryEmail : "[ENQUIRY EMAIL]"; }
   function hoursText() { return isSet(S.hours) ? S.hours : "[CONFIRMED CONTACT HOURS]"; }
 
@@ -62,6 +62,21 @@
       link("mailto:" + (isSet(S.enquiryEmail) ? S.enquiryEmail : "ENQUIRY_EMAIL") + "?subject=Quote%20request", emailText()), "."]);
   }
 
+  // Subject line, request type and button text follow the scope answer and the enquiry type.
+  function checked(name) { var r = form.querySelector('[name="' + name + '"]:checked'); return r ? r.value : ""; }
+  function buttonText() {
+    if (checked("premises_scope") === "Unsure") return "Send scope enquiry";
+    if (checked("enquiry_type") === "Retainer") return "Get a retainer quote";
+    if (checked("enquiry_type") === "One-off") return "Send quote request";
+    return "Send enquiry";
+  }
+  function syncMode() {
+    var unsure = checked("premises_scope") === "Unsure", retainer = checked("enquiry_type") === "Retainer";
+    subject.value = unsure ? "Quarterfix: scope enquiry (please review)" : retainer ? "Quarterfix: retainer enquiry" : "Quarterfix: new quote request";
+    reqType.value = unsure ? "Scope enquiry" : retainer ? "Retainer enquiry" : "Quote request";
+    submit.textContent = buttonText();
+  }
+
   // Scope question: closes the form for residential work, flags "Unsure" for review.
   form.querySelectorAll('[name="premises_scope"]').forEach(function (r) {
     r.addEventListener("change", function () {
@@ -72,9 +87,30 @@
       rest.hidden = no;
       status.innerHTML = "";
       clearError(document.getElementById("f-scope"));
-      subject.value = unsure ? "Quarterfix: scope enquiry (please review)" : "Quarterfix: new quote request";
-      reqType.value = unsure ? "Scope enquiry" : "Quote request";
-      submit.textContent = unsure ? "Send scope enquiry" : "Send quote request";
+      syncMode();
+    });
+  });
+
+  // Enquiry type: retainer asks about the sites, one-off asks about the job.
+  var typeGroups = form.querySelectorAll("[data-type]");
+  function syncType() {
+    var chosen = checked("enquiry_type");
+    typeGroups.forEach(function (g) {
+      var on = g.getAttribute("data-type") === chosen;
+      g.hidden = !on;
+      g.querySelectorAll("input, select, textarea").forEach(function (f) { f.disabled = !on; if (!on) clearError(f); });
+    });
+    syncMode();
+  }
+  form.querySelectorAll('[name="enquiry_type"]').forEach(function (r) {
+    r.addEventListener("change", function () { clearError(document.getElementById("f-type")); syncType(); });
+  });
+
+  // "Get a retainer quote" and "Request a quote" links pick the matching enquiry type.
+  document.querySelectorAll("[data-enquiry]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var r = form.querySelector('[name="enquiry_type"][value="' + a.getAttribute("data-enquiry") + '"]');
+      if (r && !r.checked) { r.checked = true; clearError(document.getElementById("f-type")); syncType(); }
     });
   });
 
@@ -94,6 +130,7 @@
     r.addEventListener("change", function () { clearError(document.getElementById("f-reply")); syncReply(); });
   });
   syncReply();
+  syncType();
 
   // Validation with visible messages
   function clearError(target) {
@@ -120,7 +157,7 @@
   }
   function validate() {
     var first = null;
-    var groups = [["premises_scope", "f-scope", "Choose an answer"], ["reply_by", "f-reply", "Choose how we should reply"]];
+    var groups = [["premises_scope", "f-scope", "Choose an answer"], ["enquiry_type", "f-type", "Choose a retainer or a one-off repair"], ["reply_by", "f-reply", "Choose how we should reply"]];
     groups.forEach(function (g) {
       var fs = document.getElementById(g[1]);
       if (fs.closest("[hidden]")) return;
@@ -144,15 +181,22 @@
     var lines = [
       "Request: " + fd.get("request_type"),
       "Serves only business premises: " + (fd.get("premises_scope") || ""),
-      "Business: " + (fd.get("business_name") || ""),
+      "Looking for: " + (fd.get("enquiry_type") === "Retainer" ? "A monthly retainer" : "A one-off repair"),
+      "Company: " + (fd.get("business_name") || ""),
       "Contact: " + (fd.get("contact_name") || ""),
-      "Reply by: " + (fd.get("reply_by") || "") + " " + (fd.get("reply_by") === "Email" ? fd.get("email") : fd.get("phone")),
-      "Unit and street: " + (fd.get("unit_address") || ""),
-      "Postcode: " + (fd.get("postcode") || ""),
-      "Trade: " + (fd.get("trade") || ""),
-      "What needs fixing: " + (fd.get("description") || ""),
-      "Preferred timing: " + (fd.get("preferred_timing") || "Not given")
+      "Reply by: " + (fd.get("reply_by") || "") + " " + (fd.get("reply_by") === "Email" ? fd.get("email") : fd.get("phone"))
     ];
+    if (fd.get("enquiry_type") === "Retainer") {
+      lines.push("Number of sites: " + (fd.get("number_of_sites") || ""),
+        "Repairs per month, roughly: " + (fd.get("repairs_per_month") || ""),
+        "Site locations: " + (fd.get("site_locations") || ""));
+    } else {
+      lines.push("Unit and street: " + (fd.get("unit_address") || ""),
+        "Postcode: " + (fd.get("postcode") || ""),
+        "Trade: " + (fd.get("trade") || ""),
+        "What needs fixing: " + (fd.get("description") || ""),
+        "Preferred timing: " + (fd.get("preferred_timing") || "Not given"));
+    }
     return lines.join("\n");
   }
 
@@ -165,10 +209,11 @@
     var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     icon.setAttribute("viewBox", "0 0 24 24"); icon.setAttribute("aria-hidden", "true");
     icon.innerHTML = '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
-    var h = el("h3", "", fd.get("request_type") === "Scope enquiry" ? "Thanks, your scope enquiry has been sent" : "Thanks, your quote request has been sent");
+    var type = fd.get("request_type");
+    var h = el("h3", "", type === "Scope enquiry" ? "Thanks, your scope enquiry has been sent" : type === "Retainer enquiry" ? "Thanks, your retainer enquiry has been sent" : "Thanks, your quote request has been sent");
     showStatus("ok success", [icon, h,
       para(["We’ll reply by " + by + " during our contact hours (" + hoursText() + ")."]),
-      para(["Nothing is booked yet. We’ll confirm the booking once you’ve agreed the price and timing."])]);
+      para([type === "Retainer enquiry" ? "Nothing is signed up yet. We’ll talk through your sites and send you a retainer quote." : "Nothing is booked yet. We’ll confirm the booking once you’ve agreed the price and timing."])]);
     form.reset();
   }
 
@@ -192,7 +237,7 @@
         showStatus("err", [para([el("strong", "", "Sorry, your request didn’t send.")]), para(["Your details are still in the form, so you can try again."]), contactAlternative()]);
       }).then(function () {
         submit.disabled = false;
-        submit.textContent = reqType.value === "Scope enquiry" ? "Send scope enquiry" : "Send quote request";
+        submit.textContent = buttonText();
       });
       return;
     }

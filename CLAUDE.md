@@ -1,13 +1,19 @@
 # Rules for working on this site
 
-This is the website for Quarterfix, which coordinates commercial repairs in Manchester city centre, starting in the Northern Quarter. It's a static site on GitHub Pages: plain HTML, CSS and a little vanilla JavaScript, with no framework and no build step.
+This is the website for Quarterfix, which coordinates commercial repairs in Manchester city centre and Salford. It's a static site on GitHub Pages: plain HTML, CSS and a little vanilla JavaScript, with no framework and no build step.
 
-The site is one focused landing page (`index.html`), plus `privacy.html` and `404.html`. Its aim is that a busy manager can call about a job, or send a useful quote request, in under two minutes.
+The site is one focused landing page (`index.html`), plus `privacy.html` and `404.html`. Its aim is that an operator with several sites can ask for a retainer quote, or anyone can request a one-off repair, in under two minutes.
 
 ## What the business does
 
-- **Customers:** office and facilities managers, commercial landlords, and whoever is responsible for a shop, barbershop, salon, bar or café.
-- **How a job runs:** Quarterfix finds an available local tradesperson, agrees the scope, price and visit with the customer, arranges access and follows up. It then sends the customer one itemised invoice and pays the trade.
+- **Main customers:** multi-site bar, restaurant and café groups (3+ sites), managing agents and small commercial landlords with several units, and multi-site retail and office operators.
+- **Also:** single-site businesses, for one-off jobs on pay-as-you-go.
+- **Pricing (supplied by the owner):**
+  - Pay-as-you-go: trade cost + a flat coordination fee per job (`coordinationFee`, still a placeholder) + VAT where applicable.
+  - Retainer Essentials: £300 a month, up to 2 sites.
+  - Retainer Group: £500 a month, up to 5 sites.
+  - Trade costs are passed through at cost. Retainers are monthly, with 30 days' notice to cancel.
+- **How a job runs:** Quarterfix finds an available local tradesperson, agrees the scope, price and visit with the customer, arranges access and follows up. It then sends the customer one itemised invoice and pays the trade. Retainer clients get one monthly invoice, itemised by site.
 - **Our role:** always describe Quarterfix as the coordinator. The tradesperson carries out the repair.
 - **Quotes:** each quote shows the trade cost, Quarterfix's coordination fee and any VAT. Any call-out charge for an inspection visit is agreed before that visit is arranged.
 
@@ -21,7 +27,9 @@ The site is one focused landing page (`index.html`), plus `privacy.html` and `40
   - Use a real figure only when the owner supplies it.
   - Mark gaps with a visible `<span class="todo">[…]</span>` and tell the owner.
 - **Don't claim** "insured", "vetted", "Gas Safe", "NICEIC", "fully qualified" or anything similar until the owner confirms it.
-- **No home address.** Say "Manchester city centre" or "Northern Quarter".
+- **No home address.** Say "Manchester city centre and Salford".
+- **No 24/7 or emergency response claims.**
+- **Phone:** use a dedicated business line only, never the owner's personal mobile.
 - **Images:** only authentic, licensed photos or the owner's own, with credit where the licence asks for it.
 - **No API keys or secrets in the code.**
 - **Never push to `main`.** Work on a branch and open a pull request. The owner reviews and merges.
@@ -40,7 +48,7 @@ All contact details live in `js/config.js`, and `js/main.js` fills them into the
 
 The HTML keeps matching placeholders, so the page still makes sense without JavaScript:
 
-- visible text: `[PHONE NUMBER]`, `[ENQUIRY EMAIL]`, `[CUSTOMER EMAIL]`, `[CONFIRMED CONTACT HOURS]`, `[COORDINATION FEE]`
+- visible text: `[BUSINESS NUMBER]`, `£[FEE]`, `[ENQUIRY EMAIL]`, `[CUSTOMER EMAIL]`, `[CONFIRMED CONTACT HOURS]`
 - link tokens: `tel:PHONE_NUMBER`, `mailto:ENQUIRY_EMAIL`, `mailto:CUSTOMER_EMAIL`
 
 When real values arrive, set them in `config.js`. It's also worth replacing the placeholders in the HTML, for search engines.
@@ -51,14 +59,14 @@ When real values arrive, set them in `config.js`. It's also worth replacing the 
 - **Confirmation:** show the success message only after Formspree accepts the request. On failure, keep the form filled in and offer phone and email.
 - **Required fields:**
   - scope question
-  - business name
+  - enquiry type: retainer or one-off
+  - company name
   - contact name
   - reply method, plus the matching phone number or email
-  - unit and street
-  - postcode
-  - trade
-  - description
-- **Optional:** preferred timing.
+  - retainer only: number of sites, rough repairs per month, site locations
+  - one-off only: unit and street, postcode, trade, description
+- **Optional:** preferred timing (one-off).
+- Fields for the type not chosen are hidden and disabled, so they aren't sent.
 - **Spam:** a `_gotcha` honeypot field.
 - **Privacy:** the form links to `privacy.html`, which must match what the form collects.
 
@@ -81,7 +89,7 @@ When real values arrive, set them in `config.js`. It's also worth replacing the 
 - Corners: square (90°) on every box, button and field. `--radius` is 0. Only the numbered step markers are round.
 - Trades strip: the four trades sit in a thin bar under the header, so they show without scrolling.
 - Fonts: Montserrat for headings and Open Sans for text. Both are self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
-- Mobile first. The phone action stays easy to reach: the header Call button plus a sticky bar on phones.
+- Mobile first. The contact actions stay easy to reach: the header Call button plus a sticky bar on phones.
 - Accessibility: tap targets of at least 44px, visible labels, visible focus states and WCAG AA contrast.
 
 ## Checks before a pull request
