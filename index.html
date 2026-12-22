@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quarterfix | Repair coordination for multi-site businesses in Manchester. One contact, one invoice.</title>
-<meta name="description" content="Quarterfix | Repair coordination for multi-site businesses in Manchester. One contact, one invoice.">
+<title>Quarterfix | Repair coordination for multi-site businesses in Manchester. One contact, open-book billing.</title>
+<meta name="description" content="Quarterfix | Repair coordination for multi-site businesses in Manchester. One contact, open-book billing.">
 <link rel="canonical" href="https://quarterfix.uk/">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Quarterfix">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Quarterfix | Repair coordination for multi-site businesses in Manchester. One contact, one invoice.">
-<meta property="og:description" content="One contact for repairs across all your sites in Manchester city centre and Salford. Every quote approved by you first, one itemised invoice.">
+<meta property="og:title" content="Quarterfix | Repair coordination for multi-site businesses in Manchester. One contact, open-book billing.">
+<meta property="og:description" content="Repair coordination for bars, cafés, salons and shops with several sites in Manchester. Booked around your opening hours. You approve every quote and pay tradespeople directly.">
 <meta property="og:url" content="https://quarterfix.uk/">
 <meta property="og:image" content="https://quarterfix.uk/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Quarterfix",
-  "description": "Repair coordination for multi-site commercial businesses in Manchester city centre and Salford. Finds a local tradesperson, agrees the price with the customer before work starts, books around opening hours, follows up and sends one itemised invoice. Monthly retainers or pay-as-you-go.",
+  "description": "Repair coordination for commercial venues and multi-site groups in Manchester city centre and Salford: bars, restaurants, cafés, salons and shops. Visits booked around opening hours. Open-book billing: the client pays each tradesperson directly. Monthly retainers, or one-off jobs for a flat coordination fee.",
   "url": "https://quarterfix.uk/",
   "logo": "https://quarterfix.uk/img/icon-512.png",
   "image": "https://quarterfix.uk/img/og-image.png",
@@ -61,7 +61,7 @@
         <li><a href="#quote">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-outline header-call" href="tel:PHONE_NUMBER" data-link="tel">
+    <a class="btn btn-outline header-call" href="tel:PHONE_NUMBER" data-link="tel" data-needs="phoneDial" hidden>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
       Call
     </a>
@@ -76,7 +76,7 @@
     <ul class="trade-list">
       <li><span class="trade-icon" aria-hidden="true">💧</span><span class="trade-text"><strong>Plumber</strong><span class="trade-eg">A tap that&rsquo;s leaking in the staff kitchen.</span></span></li>
       <li><span class="trade-icon" aria-hidden="true">💡</span><span class="trade-text"><strong>Electrician</strong><span class="trade-eg">Shop lighting that&rsquo;s stopped working.</span></span></li>
-      <li><span class="trade-icon" aria-hidden="true">🖌️</span><span class="trade-text"><strong>Decorator</strong><span class="trade-eg">A scuffed office wall that needs repainting.</span></span></li>
+      <li><span class="trade-icon" aria-hidden="true">🖌️</span><span class="trade-text"><strong>Decorator</strong><span class="trade-eg">A scuffed salon wall that needs repainting.</span></span></li>
       <li><span class="trade-icon" aria-hidden="true">🔑</span><span class="trade-text"><strong>Locksmith</strong><span class="trade-eg">A lock on your shop&rsquo;s own entrance door.</span></span></li>
     </ul>
     <p class="trade-more">Something else? <a href="#quote">Describe it in the form</a> and we&rsquo;ll tell you if we can help.</p>
@@ -88,13 +88,13 @@
     <div>
       <span class="eyebrow">Repair coordination for multi-site businesses</span>
       <h1>One contact for every site.</h1>
-      <p class="lead">Running several bars, shops or units across Manchester city centre and Salford? Send every repair to us. We find a local tradesperson, agree the price with you, book the visit around your opening hours, follow up, and send one itemised invoice.</p>
+      <p class="lead">Repairs coordinated for bars, cafés, salons and shops with several sites across Manchester. We book every visit around your opening hours. You approve each quote and pay the tradesperson directly, on open-book billing. We never hold your money.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="#quote" data-enquiry="Retainer">Get a retainer quote</a>
         <a class="btn btn-outline" href="#quote" data-enquiry="One-off">Request a one-off quote</a>
       </div>
-      <p class="hero-note">We don&rsquo;t do repairs ourselves. We coordinate, and a local tradesperson does the work.<br>
-        <strong>Phone lines:</strong> <span class="todo" data-setting="hours">[CONFIRMED CONTACT HOURS]</span></p>
+      <p class="hero-note">We don&rsquo;t do repairs ourselves. We coordinate, and a local tradesperson does the work.<span data-needs="hours" hidden><br>
+        <strong>Phone lines:</strong> <span data-setting="hours"></span></span></p>
     </div>
 
     <figure class="photo">
@@ -127,7 +127,7 @@
     <div class="grid grid-2 why">
       <div class="card"><h3>No ringing round</h3><p>No calling six plumbers after a late shift. Message us once and we find someone.</p></div>
       <div class="card"><h3>Cover when your usual trade is busy</h3><p>If your regular tradesperson is booked up, we find someone who can come.</p></div>
-      <div class="card"><h3>A clean paper trail</h3><p>One invoice from us, not receipts from five different sole traders.</p></div>
+      <div class="card"><h3>Open-book billing</h3><p>You see each tradesperson&rsquo;s own invoice and pay them directly. Every job is logged by site.</p></div>
       <div class="card"><h3>You approve every job</h3><p>Work starts only after you&rsquo;ve said yes to the price.</p></div>
     </div>
   </div>
@@ -139,48 +139,53 @@
 <section class="section section-white" id="pricing" aria-labelledby="pricing-h">
   <div class="wrap">
     <span class="eyebrow">Pricing</span>
-    <h2 id="pricing-h">Pay per job, or one monthly retainer</h2>
+    <h2 id="pricing-h">A monthly retainer for your sites</h2>
+    <p class="lead">Retainers from &pound;300 to &pound;500 a month, by number of sites and triage hours. Not ready to commit? Start with one job.</p>
     <div class="grid grid-3 pricing">
-      <div class="card price-card">
-        <h3>Pay-as-you-go</h3>
-        <p class="price"><span class="todo" data-setting="coordinationFee">&pound;[FEE]</span> <span class="per">per job</span></p>
-        <p class="price-for">One-off jobs</p>
-        <ul class="ticks">
-          <li>Trade cost, set by the tradesperson and approved by you before work starts</li>
-          <li>Flat coordination fee per job</li>
-          <li>VAT where applicable</li>
-        </ul>
-        <a class="btn btn-outline" href="#quote" data-enquiry="One-off">Request a quote</a>
-      </div>
-      <div class="card price-card">
-        <h3>Retainer: Essentials</h3>
+      <div class="card price-card main">
+        <span class="price-tag">Multi-site retainer</span>
+        <h3>Essentials</h3>
         <p class="price">&pound;300 <span class="per">per month</span></p>
         <p class="price-for">Up to 2 sites</p>
         <ul class="ticks">
           <li>One named contact for every repair, by phone, WhatsApp or email</li>
+          <li>Triage of every fault, within a set number of hours each month</li>
           <li>Quotes approved by you before any work starts</li>
           <li>Visits booked around your opening hours</li>
           <li>Follow-up until the job is signed off</li>
-          <li>One consolidated monthly invoice for all trade work, itemised by site</li>
-          <li>A job log for each site (date, fault, trade, cost), useful for landlords and insurers</li>
+          <li>A monthly compliance and invoice log for each site: date, fault, trade, cost and any certificates</li>
           <li>No per-job coordination fees</li>
         </ul>
         <a class="btn btn-primary" href="#quote" data-enquiry="Retainer">Get a retainer quote</a>
       </div>
-      <div class="card price-card">
-        <h3>Retainer: Group</h3>
+      <div class="card price-card main">
+        <span class="price-tag">Multi-site retainer</span>
+        <h3>Group</h3>
         <p class="price">&pound;500 <span class="per">per month</span></p>
         <p class="price-for">Up to 5 sites</p>
         <ul class="ticks">
           <li>Everything in Essentials</li>
+          <li>More triage hours each month</li>
           <li>Priority booking when your usual tradesperson can&rsquo;t come</li>
           <li>A monthly summary of spend and recurring faults for each site</li>
-          <li>Planned and preventative visits coordinated on request (trade cost extra)</li>
+          <li>Planned and preventative visits coordinated on request (you pay the trade directly)</li>
         </ul>
         <a class="btn btn-primary" href="#quote" data-enquiry="Retainer">Get a retainer quote</a>
       </div>
+      <div class="card price-card">
+        <span class="price-tag">Try us first</span>
+        <h3>One-off fix coordination</h3>
+        <p class="price">&pound;45&ndash;&pound;75 <span class="per">per job</span></p>
+        <p class="price-for">One job, no commitment</p>
+        <ul class="ticks">
+          <li>A flat coordination fee, agreed with you before we start</li>
+          <li>Open-book: the tradesperson invoices you directly for their work</li>
+          <li>The fee can be credited towards month 1 of a retainer</li>
+        </ul>
+        <a class="btn btn-outline" href="#quote" data-enquiry="One-off">Request a one-off quote</a>
+      </div>
     </div>
-    <p class="pricing-note">Trade costs are passed through at cost, itemised and approved in advance. Monthly, cancel with 30 days&rsquo; notice. More than 5 sites? <a href="#quote" data-enquiry="Retainer">Get in touch</a>.</p>
+    <p class="pricing-note">You pay tradespeople directly, against their own itemised invoices. We never hold rent, deposits or client money, and we don&rsquo;t pay trade bills on your behalf. Retainers are monthly, with 30 days&rsquo; notice to cancel. More than 5 sites? <a href="#quote" data-enquiry="Retainer">Get in touch</a>.</p>
   </div>
 </section>
 
@@ -191,7 +196,7 @@
     <ol class="steps">
       <li><h3>Message us the site and fault</h3><p>Tell us which site it is and what needs fixing.</p></li>
       <li><h3>Approve the quote and visit time</h3><p>We send the price and an available time. Nothing is booked until you say yes.</p></li>
-      <li><h3>We book, follow up and log it</h3><p>We arrange access and check the work is finished. Everything appears on one monthly invoice.</p></li>
+      <li><h3>We book, follow up and log it</h3><p>We arrange access and check the work is finished. The tradesperson invoices you directly, and the job goes in your site log.</p></li>
     </ol>
     <div class="note">
       <p><strong>If a trade needs to inspect first</strong><br>Some jobs can&rsquo;t be priced without a look. If there&rsquo;s a call-out charge for that visit, we&rsquo;ll agree it with you before we arrange it.</p>
@@ -203,15 +208,15 @@
   <div class="wrap">
     <span class="eyebrow">Who we work with</span>
     <h2 id="premises-h">Commercial premises only</h2>
-    <p class="lead">We cover Manchester city centre and Salford.</p>
+    <p class="lead">Commercial venues in Manchester city centre and Salford. Start with a one-off job, and if it works for you, move to a retainer.</p>
     <div class="scope">
       <div class="card yes">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>We cover</h3>
         <ul>
-          <li>Bar, restaurant and café groups with three or more sites</li>
-          <li>Managing agents and small commercial landlords with several units</li>
-          <li>Retail and office operators with more than one site</li>
-          <li>Single-site businesses, for one-off jobs on pay-as-you-go</li>
+          <li>Bar, restaurant and café groups</li>
+          <li>Salons, barbershops and retail shops</li>
+          <li>Multi-site groups running several of these venues</li>
+          <li>Single venues, for a one-off job</li>
           <li>At a mixed-use address, work confined to a separate business unit</li>
         </ul>
       </div>
@@ -219,6 +224,8 @@
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>We don&rsquo;t cover</h3>
         <ul>
           <li>Homes and residential blocks</li>
+          <li>Build-to-rent (BTR) developments</li>
+          <li>Leasehold flats and residential block management</li>
           <li>Shared building systems that serve flats, such as a shared entrance, stairwell or water supply</li>
         </ul>
       </div>
@@ -242,13 +249,13 @@
           <legend>Does the work serve only your business premises?</legend>
           <div class="options">
             <label class="option"><input type="radio" name="premises_scope" value="Yes" required> <span>Yes</span></label>
-            <label class="option"><input type="radio" name="premises_scope" value="No, it serves a home or residential shared area"> <span>No, it serves a home or residential shared area</span></label>
+            <label class="option"><input type="radio" name="premises_scope" value="No, it serves a home, residential block or BTR building"> <span>No, it serves a home, residential block or BTR building</span></label>
             <label class="option"><input type="radio" name="premises_scope" value="Unsure"> <span>Unsure</span></label>
           </div>
         </fieldset>
 
         <div class="scope-msg stop" id="scope-stop" hidden>
-          <p><strong>Sorry, we can&rsquo;t take this one.</strong> We only coordinate work for commercial premises. Homes, residential blocks and equipment or access shared with flats are outside our service.</p>
+          <p><strong>Sorry, we can&rsquo;t take this one.</strong> We only coordinate work for commercial premises. Homes, residential blocks, build-to-rent, leasehold flats, and equipment or access shared with flats are outside our service.</p>
         </div>
         <div class="scope-msg review" id="scope-review" hidden>
           <p><strong>That&rsquo;s fine.</strong> Send the details and we&rsquo;ll check the scope before we quote.</p>
@@ -259,7 +266,7 @@
             <legend>What are you looking for?</legend>
             <div class="options options-2">
               <label class="option"><input type="radio" name="enquiry_type" value="Retainer" required> <span>A monthly retainer</span></label>
-              <label class="option"><input type="radio" name="enquiry_type" value="One-off"> <span>A one-off repair</span></label>
+              <label class="option"><input type="radio" name="enquiry_type" value="One-off"> <span>A one-off repair (trial)</span></label>
             </div>
           </fieldset>
 
@@ -369,13 +376,14 @@
       <div>
         <h3>Contact us</h3>
         <ul class="contact-list">
-          <li><span class="label">Phone</span><a href="tel:PHONE_NUMBER" data-link="tel"><span class="todo" data-setting="phoneDisplay">[BUSINESS NUMBER]</span></a></li>
-          <li><span class="label">Email a quote request</span><a href="mailto:ENQUIRY_EMAIL?subject=Quote%20request" data-link="enquiryEmail"><span class="todo" data-setting="enquiryEmail">[ENQUIRY EMAIL]</span></a></li>
-          <li><span class="label">Contact hours</span><span class="value"><span class="todo" data-setting="hours">[CONFIRMED CONTACT HOURS]</span></span></li>
+          <li data-needs="phoneDial" hidden><span class="label">Phone</span><a href="tel:PHONE_NUMBER" data-link="tel"><span data-setting="phoneDisplay"></span></a></li>
+          <li data-needs="enquiryEmail" hidden><span class="label">Email a quote request</span><a href="mailto:ENQUIRY_EMAIL?subject=Quote%20request" data-link="enquiryEmail"><span data-setting="enquiryEmail"></span></a></li>
+          <li data-needs="hours" hidden><span class="label">Contact hours</span><span class="value"><span data-setting="hours"></span></span></li>
         </ul>
-        <div class="panel-box">
+        <p class="contact-soon" data-contact-soon>Our phone line and email are being set up. Please check back soon.</p>
+        <div class="panel-box" data-needs="customerEmail" hidden>
           <h3>Already a customer?</h3>
-          <p>For questions about a visit, an invoice or a complaint, <a href="mailto:CUSTOMER_EMAIL?subject=Question%20about%20my%20job" data-link="customerEmail">email <span class="todo" data-setting="customerEmail">[CUSTOMER EMAIL]</span></a>.</p>
+          <p>For questions about a visit, a bill or a complaint, <a href="mailto:CUSTOMER_EMAIL?subject=Question%20about%20my%20job" data-link="customerEmail">email <span data-setting="customerEmail"></span></a>.</p>
         </div>
       </div>
     </div>
@@ -387,7 +395,8 @@
 <footer class="site-footer">
   <div class="wrap">
     <p class="brand">Quarterfix</p>
-    <p>Repair coordination for multi-site businesses in Manchester city centre and Salford. We coordinate the job. Local tradespeople carry out the repairs.</p>
+    <p>Repair coordination for commercial venues and multi-site groups in Manchester city centre and Salford. Commercial premises only. We coordinate the job. Local tradespeople carry out the repairs and invoice you directly.</p>
+    <p data-needs="businessName" hidden>Quarterfix is <span data-setting="businessName"></span><span data-needs="companyNumber" hidden>, company number <span data-setting="companyNumber"></span></span>.</p>
     <!-- TODO: company registration number, if you set up a limited company. -->
     <!-- TODO: insurance cover (e.g. public liability). Add only once the policy is in place. -->
     <!-- TODO: accreditations (e.g. CHAS, SafeContractor). Add only ones you actually hold. -->
@@ -396,7 +405,7 @@
 </footer>
 
 <div class="action-bar" aria-label="Quick contact">
-  <a class="btn btn-outline" href="tel:PHONE_NUMBER" data-link="tel">
+  <a class="btn btn-outline" href="tel:PHONE_NUMBER" data-link="tel" data-needs="phoneDial" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
     Call
   </a>
