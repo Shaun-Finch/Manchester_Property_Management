@@ -20,7 +20,7 @@ The site is one landing page (`index.html`), plus `privacy.html` and `404.html`.
 - **Don't claim** "insured", "vetted", "DBS checked", "guaranteed deposit back" or anything similar until the owner confirms it.
 - **No home address.** Say "Manchester".
 - **Phone:** use a business number only, never the owner's personal mobile.
-- **Images:** only authentic, licensed photos or the owner's own, with credit where the licence asks for it. The hero soap bar (`img/soap-bar.webp`) is an original render made for this site. Never swap in a photo of another brand's soap.
+- **Images:** only authentic, licensed photos or the owner's own, with credit where the licence asks for it. The hero soap bar (`img/soap-bar.webp`) is the owner's own image. Never swap in a photo of another brand's soap.
 - **No API keys or secrets in the code.**
 - **Never push to `main`.** Work on a branch and open a pull request. The owner reviews and merges.
 
@@ -68,7 +68,7 @@ The link tokens `tel:PHONE_NUMBER` and `mailto:ENQUIRY_EMAIL` stay in the HTML u
 
 - Logo: a pink soap bar with two bubbles, and the wordmark "Fresh**Lease**" with "Lease" in `--brand`.
 - Rounded, soft shapes: cards use `--radius` (18px) and buttons are pills.
-- Font: Nunito, self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
+- Fonts: Oswald (bold, condensed) for the main page title, to match the lettering on the soap; Nunito for everything else. Both self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
 - Mobile first. On phones a sticky bar keeps "Get a quote" (and Call, once a number is set) in reach.
 - Accessibility: tap targets of at least 44px, visible labels, visible focus states and WCAG AA contrast.
 

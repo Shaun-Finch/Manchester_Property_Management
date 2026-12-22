@@ -3,6 +3,7 @@
 @font-face { font-family: "Nunito"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/nunito-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Nunito"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/nunito-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Nunito"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/nunito-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Oswald"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/oswald-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Nunito"; font-weight: 800; font-style: normal; font-display: swap; src: url("../fonts/nunito-latin-800-normal.woff2") format("woff2"); }
 
 :root {
@@ -22,6 +23,7 @@
   --wrap: 72rem;
   --gutter: 1rem;
   --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-title: "Oswald", "Arial Narrow", sans-serif; /* main title, matches the lettering on the soap */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -29,7 +31,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; }
 img, svg { max-width: 100%; }
 h1, h2, h3 { font-family: var(--font); font-weight: 800; line-height: 1.15; margin: 0 0 0.6rem; letter-spacing: -0.01em; }
-h1 { font-size: clamp(2rem, 7vw, 3.3rem); }
+h1 { font-family: var(--font-title); font-weight: 700; font-size: clamp(2.3rem, 8vw, 3.9rem); line-height: 1.08; letter-spacing: 0; margin-bottom: 1rem; }
 h2 { font-size: clamp(1.6rem, 4.6vw, 2.3rem); }
 h3 { font-size: 1.2rem; }
 p { margin: 0 0 1rem; }
@@ -84,8 +86,8 @@ a:hover { color: var(--brand-dark); }
 .hero .lead { color: var(--ink); }
 .hero .btn-row { margin: 1.5rem 0 1rem; max-width: 34rem; }
 .hero-note { font-size: 0.97rem; color: var(--mute); margin: 0; }
-.hero-art { max-width: 34rem; width: 100%; margin: 0 auto; }
-.hero-art img { display: block; width: 100%; height: auto; }
+.hero-art { max-width: 24rem; width: 100%; margin: 0 auto; }
+.hero-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; } /* white photo background melts into the pink */
 
 /* ---------- Cards ---------- */
 .grid { display: grid; gap: 1rem; }
