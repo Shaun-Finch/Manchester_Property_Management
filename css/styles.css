@@ -87,7 +87,7 @@ a:hover { color: var(--brand-dark); }
 .hero .btn-row { margin: 1.5rem 0 1rem; max-width: 34rem; }
 .hero-note { font-size: 0.97rem; color: var(--mute); margin: 0; }
 .hero-art { max-width: 24rem; width: 100%; margin: 0 auto; }
-.hero-art img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; } /* white photo background melts into the pink */
+.hero-art img { display: block; width: 100%; height: auto; }
 
 /* ---------- Cards ---------- */
 .grid { display: grid; gap: 1rem; }
