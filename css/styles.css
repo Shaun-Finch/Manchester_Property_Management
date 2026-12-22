@@ -227,6 +227,5 @@ input[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true]
 .carousel-btn:hover { background: var(--tint); }
 .carousel-btn:disabled { opacity: 0.35; cursor: default; }
 .carousel-btn svg { width: 1.3rem; height: 1.3rem; }
-.photo-credit { margin: 0.5rem 0 0; }
 @media (min-width: 40rem) { .carousel-track { grid-auto-columns: calc((100% - 0.75rem) / 2); } }
 @media (min-width: 64rem) { .carousel-track { grid-auto-columns: calc((100% - 1.5rem) / 3); } .gallery { padding: 3.5rem 0; } }
