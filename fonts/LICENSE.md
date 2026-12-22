@@ -1,6 +1,6 @@
-# Font licences
+# Font licence
 
-- Montserrat by Julieta Ulanovsky and contributors, SIL Open Font License 1.1. https://github.com/JulietaUla/Montserrat
-- Open Sans by Steve Matteson, SIL Open Font License 1.1. https://github.com/googlefonts/opensans
+- Nunito by Vernon Adams, Cyreal and Jacques Le Bailly, SIL Open Font License 1.1. https://github.com/googlefonts/nunito
+- Oswald by The Oswald Project Authors, SIL Open Font License 1.1. https://github.com/googlefonts/OswaldFont
 
-Files from the Fontsource packages (@fontsource/montserrat, @fontsource/open-sans). Both fonts are free to use and self-host under the OFL.
+Files from the Fontsource package (@fontsource/nunito, @fontsource/oswald). Free to use and self-host under the OFL.
