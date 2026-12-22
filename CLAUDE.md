@@ -20,7 +20,7 @@ The site is one landing page (`index.html`), plus `privacy.html` and `404.html`.
 - **Don't claim** "insured", "vetted", "DBS checked", "guaranteed deposit back" or anything similar until the owner confirms it.
 - **No home address.** Say "Manchester".
 - **Phone:** use a business number only, never the owner's personal mobile.
-- **Images:** only authentic, licensed photos or the owner's own, with credit where the licence asks for it. The hero soap bar (`img/soap-bar.webp`) is the owner's own image. Never swap in a photo of another brand's soap. The carousel photos in `img/gallery/` are Unsplash stock photos (Unsplash Licence, no credit required, so none is shown). They are not our work: never caption them as our cleans or before and after shots.
+- **Images:** only authentic, licensed photos or the owner's own, with credit where the licence asks for it. The hero image (`img/gizmo-cleaner.webp`) is Gizmo, the owner's own 3D robot character from his portfolio, dressed as a cleaner. Never swap in a photo of another brand's products. The carousel photos in `img/gallery/` are Unsplash stock photos (Unsplash Licence, no credit required, so none is shown). They are not our work: never caption them as our cleans or before and after shots.
 - **No API keys or secrets in the code.**
 - **Never push to `main`.** Work on a branch and open a pull request. The owner reviews and merges.
 
