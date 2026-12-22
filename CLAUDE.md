@@ -1,31 +1,33 @@
 # Rules for working on this site
 
-This is the website for Quarterfix, which coordinates commercial repairs in Manchester city centre and Salford. It's a static site on GitHub Pages: plain HTML, CSS and a little vanilla JavaScript, with no framework and no build step.
+This is the website for Quarterfix, which coordinates repairs for commercial venues and multi-site groups in Manchester city centre and Salford. It's a static site on GitHub Pages: plain HTML, CSS and a little vanilla JavaScript, with no framework and no build step.
 
 The site is one focused landing page (`index.html`), plus `privacy.html` and `404.html`. Its aim is that an operator with several sites can ask for a retainer quote, or anyone can request a one-off repair, in under two minutes.
 
 ## What the business does
 
-- **Main customers:** multi-site bar, restaurant and café groups (3+ sites), managing agents and small commercial landlords with several units, and multi-site retail and office operators.
-- **Also:** single-site businesses, for one-off jobs on pay-as-you-go.
-- **Pricing (supplied by the owner):**
-  - Pay-as-you-go: trade cost + a flat coordination fee per job (`coordinationFee`, still a placeholder) + VAT where applicable.
-  - Retainer Essentials: £300 a month, up to 2 sites.
-  - Retainer Group: £500 a month, up to 5 sites.
-  - Trade costs are passed through at cost. Retainers are monthly, with 30 days' notice to cancel.
-- **How a job runs:** Quarterfix finds an available local tradesperson, agrees the scope, price and visit with the customer, arranges access and follows up. It then sends the customer one itemised invoice and pays the trade. Retainer clients get one monthly invoice, itemised by site.
+- **Customers:** commercial venues and multi-site groups: bars, restaurants, cafés, salons, barbershops and retail shops.
+- **Main offer:** the multi-site retainer, £300 to £500 a month (supplied by the owner).
+  - Essentials: £300 a month, up to 2 sites.
+  - Group: £500 a month, up to 5 sites.
+  - Tiers are capped by site count and triage hours. The triage hours per tier aren't set yet, so the site doesn't state numbers.
+  - Includes a monthly compliance and invoice log for each site. Monthly, with 30 days' notice to cancel.
+- **Secondary offer:** one-off fix coordination, a flat £45 to £75 coordination fee per job. It's a trial: the fee can be credited towards month 1 of a retainer.
+- **How a job runs:** Quarterfix finds an available local tradesperson, agrees the scope, price and visit with the customer, books around opening hours, arranges access, follows up and logs the job.
+- **Open-book billing:** the tradesperson invoices the client directly, and the client pays them. Quarterfix only invoices its own retainer or coordination fee. Never say Quarterfix sends one invoice for trade work or pays the trade.
 - **Our role:** always describe Quarterfix as the coordinator. The tradesperson carries out the repair.
-- **Quotes:** each quote shows the trade cost, Quarterfix's coordination fee and any VAT. Any call-out charge for an inspection visit is agreed before that visit is arranged.
+- **Quotes:** the client approves the trade's price before work starts. Any call-out charge for an inspection visit is agreed before that visit is arranged.
 
 ## Hard rules
 
 - **Commercial premises only.** The owner doesn't want to join a property redress scheme, so the site must never offer residential work.
-  - Homes, residential blocks, and equipment or access shared with flats are out of scope.
+  - Homes, residential blocks, build-to-rent (BTR), leasehold flats and residential block management, and equipment or access shared with flats are out of scope.
   - At a mixed-use address, only work confined to a separate business unit can be reviewed.
   - The form's scope question enforces this. "No" closes the booking path, and "Unsure" sends a scope enquiry for review.
-- **Never invent anything.** That means no reviews, testimonials, client names or logos, credentials, scheme badges, prices, response times or availability promises.
+- **Never invent anything.** That means no reviews, testimonials, client names or logos, credentials, scheme badges, prices, response times, contact hours, business details or availability promises.
   - Use a real figure only when the owner supplies it.
-  - Mark gaps with a visible `<span class="todo">[…]</span>` and tell the owner.
+  - Don't show placeholders on the live site. Hide an element until its setting is filled in (see Settings), or leave an HTML `<!-- TODO: … -->` comment, and tell the owner.
+- **Never hold client money.** Quarterfix doesn't hold rent, deposits or client money, and doesn't pay trade bills on a client's behalf.
 - **Don't claim** "insured", "vetted", "Gas Safe", "NICEIC", "fully qualified" or anything similar until the owner confirms it.
 - **No home address.** Say "Manchester city centre and Salford".
 - **No 24/7 or emergency response claims.**
@@ -34,24 +36,22 @@ The site is one focused landing page (`index.html`), plus `privacy.html` and `40
 - **No API keys or secrets in the code.**
 - **Never push to `main`.** Work on a branch and open a pull request. The owner reviews and merges.
 
-## Settings (contact placeholders)
+## Settings (contact and business details)
 
-All contact details live in `js/config.js`, and `js/main.js` fills them into the page:
+All contact and business details live in `js/config.js`, and `js/main.js` fills them into the page:
 
 - `phoneDisplay`
 - `phoneDial`
 - `enquiryEmail`
 - `customerEmail`
 - `hours`
-- `coordinationFee`
+- `businessName`
+- `companyNumber`
 - `formspreeId`
 
-The HTML keeps matching placeholders, so the page still makes sense without JavaScript:
+Anything that depends on a setting carries `data-needs="<setting>"` and the `hidden` attribute. `main.js` shows it only once the setting is filled in, so no placeholders appear on the live site. While there's no phone number and no enquiry email, the contact panel says the details are being set up.
 
-- visible text: `[BUSINESS NUMBER]`, `£[FEE]`, `[ENQUIRY EMAIL]`, `[CUSTOMER EMAIL]`, `[CONFIRMED CONTACT HOURS]`
-- link tokens: `tel:PHONE_NUMBER`, `mailto:ENQUIRY_EMAIL`, `mailto:CUSTOMER_EMAIL`
-
-When real values arrive, set them in `config.js`. It's also worth replacing the placeholders in the HTML, for search engines.
+The link tokens `tel:PHONE_NUMBER`, `mailto:ENQUIRY_EMAIL` and `mailto:CUSTOMER_EMAIL` stay in the HTML until real values arrive. When they do, set them in `config.js`. It's also worth putting the real values in the HTML, for search engines.
 
 ## The quote form
 

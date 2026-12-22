@@ -1,12 +1,12 @@
 # Quarterfix
 
-Website for Quarterfix, which coordinates commercial repairs for multi-site businesses in Manchester city centre and Salford, on a monthly retainer or pay-as-you-go.
+Website for Quarterfix, which coordinates repairs for commercial venues and multi-site groups in Manchester city centre and Salford. The main offer is a monthly retainer; one-off jobs are a trial. Clients pay tradespeople directly (open-book billing).
 
 It's a static site: plain HTML, CSS and a little JavaScript, hosted on GitHub Pages. There's no build step. To preview it, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
 ## Before launch: fill in the settings
 
-Open `js/config.js` and replace the placeholders:
+Open `js/config.js` and fill in the settings. Anything left empty stays hidden on the site:
 
 | Setting | What to put |
 |---|---|
@@ -15,19 +15,15 @@ Open `js/config.js` and replace the placeholders:
 | `enquiryEmail` | The inbox for new quote requests |
 | `customerEmail` | The inbox for existing customers: visits, invoices, complaints |
 | `hours` | Your confirmed contact hours |
-| `coordinationFee` | Pay-as-you-go fee per job, with the £ sign, e.g. `£25` |
+| `businessName` | Who runs Quarterfix, e.g. `Jane Smith, trading as Quarterfix` or `Quarterfix Ltd` |
+| `companyNumber` | Companies House number, only if it's a limited company |
 | `formspreeId` | Your Formspree form ID (see below) |
 
-Then find and replace the same placeholders in `index.html` and `privacy.html`, so search engines and people without JavaScript see the real details too:
+Then, for search engines, replace these link tokens in `index.html`, `privacy.html` and `404.html` with the real values:
 
-- `[BUSINESS NUMBER]`
-- `£[FEE]`
 - `tel:PHONE_NUMBER`
-- `[ENQUIRY EMAIL]`
-- `ENQUIRY_EMAIL`
-- `[CUSTOMER EMAIL]`
-- `CUSTOMER_EMAIL`
-- `[CONFIRMED CONTACT HOURS]`
+- `mailto:ENQUIRY_EMAIL`
+- `mailto:CUSTOMER_EMAIL`
 
 ## Set up the quote form (Formspree)
 

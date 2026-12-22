@@ -17,6 +17,12 @@
       a.href = a.getAttribute("href").replace(pair[1], S[pair[0]]);
     });
   });
+  // Details that aren't set yet stay hidden, so no placeholders show on the live site.
+  document.querySelectorAll("[data-needs]").forEach(function (el) {
+    if (isSet(S[el.getAttribute("data-needs")])) el.hidden = false;
+  });
+  var anyContact = isSet(S.phoneDial) || isSet(S.enquiryEmail);
+  document.querySelectorAll("[data-contact-soon]").forEach(function (el) { el.hidden = anyContact; });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
   // ---------- Quote form ----------
@@ -39,10 +45,8 @@
     return e;
   }
   function link(href, text) { var a = el("a", "", text); a.href = href; return a; }
-  function phoneLink() { return isSet(S.phoneDial) ? "tel:" + S.phoneDial.replace(/\s+/g, "") : "tel:PHONE_NUMBER"; }
-  function phoneText() { return isSet(S.phoneDisplay) ? S.phoneDisplay : "[BUSINESS NUMBER]"; }
-  function emailText() { return isSet(S.enquiryEmail) ? S.enquiryEmail : "[ENQUIRY EMAIL]"; }
-  function hoursText() { return isSet(S.hours) ? S.hours : "[CONFIRMED CONTACT HOURS]"; }
+  function phoneLink() { return "tel:" + S.phoneDial.replace(/\s+/g, ""); }
+  function phoneText() { return isSet(S.phoneDisplay) ? S.phoneDisplay : S.phoneDial; }
 
   function showStatus(kind, nodes) {
     status.innerHTML = "";
@@ -57,9 +61,14 @@
     parts.forEach(function (x) { p.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
     return p;
   }
+  // Only offers the contact routes that are actually set up.
   function contactAlternative() {
-    return para(["Please call ", link(phoneLink(), phoneText()), " or email ",
-      link("mailto:" + (isSet(S.enquiryEmail) ? S.enquiryEmail : "ENQUIRY_EMAIL") + "?subject=Quote%20request", emailText()), "."]);
+    var phone = isSet(S.phoneDial), email = isSet(S.enquiryEmail);
+    var emailLink = email ? link("mailto:" + S.enquiryEmail + "?subject=Quote%20request", S.enquiryEmail) : null;
+    if (phone && email) return para(["Please call ", link(phoneLink(), phoneText()), " or email ", emailLink, "."]);
+    if (phone) return para(["Please call ", link(phoneLink(), phoneText()), "."]);
+    if (email) return para(["Please email ", emailLink, "."]);
+    return para(["Our phone line and email are being set up. Please check back soon."]);
   }
 
   // Subject line, request type and button text follow the scope answer and the enquiry type.
@@ -212,7 +221,7 @@
     var type = fd.get("request_type");
     var h = el("h3", "", type === "Scope enquiry" ? "Thanks, your scope enquiry has been sent" : type === "Retainer enquiry" ? "Thanks, your retainer enquiry has been sent" : "Thanks, your quote request has been sent");
     showStatus("ok success", [icon, h,
-      para(["We’ll reply by " + by + " during our contact hours (" + hoursText() + ")."]),
+      para(["We’ll reply by " + by + (isSet(S.hours) ? " during our contact hours (" + S.hours + ")." : ".")]),
       para([type === "Retainer enquiry" ? "Nothing is signed up yet. We’ll talk through your sites and send you a retainer quote." : "Nothing is booked yet. We’ll confirm the booking once you’ve agreed the price and timing."])]);
     form.reset();
   }
@@ -247,7 +256,7 @@
       var href = "mailto:" + S.enquiryEmail + "?subject=" + encodeURIComponent(subject.value) + "&body=" + encodeURIComponent(summary());
       showStatus("info", [para([el("strong", "", "Your email app should now open with your request filled in.")]),
         para(["Press send in your email app to deliver it to " + S.enquiryEmail + ". Nothing is sent until you do."]),
-        para(["Nothing opened? ", link(href, "Open the email again"), " or call ", link(phoneLink(), phoneText()), "."])]);
+        para(isSet(S.phoneDial) ? ["Nothing opened? ", link(href, "Open the email again"), " or call ", link(phoneLink(), phoneText()), "."] : ["Nothing opened? ", link(href, "Open the email again"), "."])]);
       window.location.href = href;
     } else {
       showStatus("err", [para([el("strong", "", "Online requests aren’t switched on yet.")]), contactAlternative()]);
