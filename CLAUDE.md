@@ -20,7 +20,7 @@ The site is one landing page (`index.html`), plus `privacy.html` and `404.html`.
 - **Don't claim** "insured", "vetted", "DBS checked", "guaranteed deposit back" or anything similar until the owner confirms it.
 - **No home address.** Say "Manchester".
 - **Phone:** use a business number only, never the owner's personal mobile.
-- **Images:** only authentic, licensed photos or the owner's own, with credit where the licence asks for it. The hero soap bar (`img/soap-bar.webp`) is the owner's own image. Never swap in a photo of another brand's soap.
+- **Images:** only authentic, licensed photos or the owner's own, with credit where the licence asks for it. The hero soap bar (`img/soap-bar.webp`) is the owner's own image. Never swap in a photo of another brand's soap. The carousel photos in `img/gallery/` are Unsplash stock photos (Unsplash Licence), credited under the carousel. They are not our work: never caption them as our cleans or before and after shots.
 - **No API keys or secrets in the code.**
 - **Never push to `main`.** Work on a branch and open a pull request. The owner reviews and merges.
 
@@ -66,8 +66,8 @@ The link tokens `tel:PHONE_NUMBER` and `mailto:ENQUIRY_EMAIL` stay in the HTML u
   | `--ink` | `#2E2230` | text |
   | `--mute` | `#6A5A63` | secondary text |
 
-- Logo: a pink soap bar with two bubbles, and the wordmark "Fresh**Lease**" with "Lease" in `--brand`.
-- Rounded, soft shapes: cards use `--radius` (18px) and buttons are pills.
+- Logo: the wordmark "Fresh**Lease**" with "Lease" in `--brand`. No icon next to it in the header. The soap bar favicon is only for the browser tab.
+- Square corners: every box, card, button and form field has straight 90 degree edges (`--radius: 0`). Don't add rounded corners.
 - Fonts: Oswald (bold, condensed) for the main page title, to match the lettering on the soap; Nunito for everything else. Both self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
 - Mobile first. On phones a sticky bar keeps "Get a quote" (and Call, once a number is set) in reach.
 - Accessibility: tap targets of at least 44px, visible labels, visible focus states and WCAG AA contrast.

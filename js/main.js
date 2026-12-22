@@ -24,6 +24,23 @@
   document.querySelectorAll("[data-contact-soon]").forEach(function (el) { el.hidden = anyContact; });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  // ---------- Photo carousel ----------
+  document.querySelectorAll("[data-carousel]").forEach(function (box) {
+    var track = box.querySelector(".carousel-track");
+    var btns = box.querySelectorAll(".carousel-btn");
+    function step() { var s = track.querySelector(".slide"); return s ? s.getBoundingClientRect().width + 12 : track.clientWidth; }
+    function sync() {
+      btns[0].disabled = track.scrollLeft <= 2;
+      btns[1].disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () { track.scrollBy({ left: step() * Number(b.getAttribute("data-dir")), behavior: "smooth" }); });
+    });
+    track.addEventListener("scroll", function () { window.requestAnimationFrame(sync); }, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+  });
+
   // ---------- Quote form ----------
   var form = document.getElementById("quote-form");
   if (!form) return;
