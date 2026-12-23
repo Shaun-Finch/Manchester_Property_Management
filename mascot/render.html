@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Render Gizmo</title>
+<style>
+  @font-face { font-family: Nunito; font-weight: 800; src: url(../fonts/nunito-latin-800-normal.woff2); }
+  html, body { margin: 0; background: #FFF5F8; font-family: system-ui, sans-serif; }
+  #el { width: 900px; height: 1100px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./lib/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="el"></div>
+<script type="module">
+// Renders Gizmo once, crops to him, and puts a transparent WebP in window.__webp (render.cjs saves it).
+// Open in a browser to preview. ?ang=0.3 turns the camera (radians).
+await document.fonts.load('800 40px Nunito');
+const { createAvatar } = await import('./gizmo-cleaner.js');
+const ang = +(new URLSearchParams(location.search).get('ang') || .3);
+const a = createAvatar(document.getElementById('el'), { manual: true, noAdapt: true, pixelRatio: 2, camAngle: ang, mistAlways: true });
+for (let i = 0; i < 160; i++) a.step(.05, true);
+const img = new Image(); img.src = a.snapshot(); await img.decode();
+const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+const d = g.getImageData(0, 0, c.width, c.height).data;
+let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 2) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+const pad = 24, scale = .45, w = x1 - x0 + pad * 2, h = y1 - y0 + pad * 2;
+const out = document.createElement('canvas'); out.width = Math.round(w * scale); out.height = Math.round(h * scale);
+const og = out.getContext('2d'); og.imageSmoothingQuality = 'high';
+og.drawImage(c, x0 - pad, y0 - pad, w, h, 0, 0, out.width, out.height);
+window.__size = [out.width, out.height];
+window.__webp = out.toDataURL('image/webp', .88);
+</script>
+</body>
+</html>

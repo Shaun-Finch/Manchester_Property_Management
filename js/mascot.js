@@ -1,0 +1,32 @@
+// Gizmo, the FreshLease mascot: swaps the still image for the live 3D Gizmo, who jumps, dances and sprays.
+// Skipped for people who prefer reduced motion, and if the browser can't draw 3D. The still image stays then.
+const box = document.querySelector('[data-mascot]');
+if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  try {
+    await document.fonts.load('800 40px Nunito');              // his name badge and bottle label use Nunito
+    const { createAvatar } = await import('../mascot/gizmo-cleaner.js');
+    const stage = box.querySelector('.mascot-stage');
+    let gizmo = null;
+    gizmo = createAvatar(stage, {
+      camAngle: .3,
+      cam: { y: 2.5, d: 11.6, look: 2.2 },                     // pulled back so jumps and flips stay in frame
+      pixelRatio: Math.min(Math.max(devicePixelRatio || 1, 1) * 1.25, 2),
+      onClick: () => gizmo && gizmo.move(Math.random() < .5 ? 'flip' : 'hop'),
+    });
+    if (gizmo) {
+      requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-live')));
+      const routine = ['hop', 'spray', 'dance', 'spin', 'spray', 'skip', 'flip', 'spray', 'moonwalk', 'wave', 'shimmy', 'spray'];
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      let i = 0;
+      (async () => {
+        await wait(900);
+        for (;;) {
+          if (!document.hidden) await gizmo.move(routine[i++ % routine.length]);
+          await wait(1100 + Math.random() * 1500);
+        }
+      })();
+    }
+  } catch (e) {
+    // keep the still image
+  }
+}
