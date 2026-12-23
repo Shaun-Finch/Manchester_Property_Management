@@ -9,7 +9,7 @@ What it does with each visitor message:
 3. Sends the reply back to the chat window.
 4. Emails you the question and the reply. Each conversation keeps the same subject ("Gizmo chat" plus a code), so your inbox groups it into one thread.
 
-The chat button stays hidden on the site until you finish step 4 below.
+Until you finish step 4 below, the Gizmo icon still works but gives set answers from the page (`answer()` in `js/chat.js`), and you don't get emails.
 
 ## Set it up (about 20 minutes)
 
@@ -54,13 +54,13 @@ Put that address in `js/config.js`:
 chatUrl: "https://freshlease-chat.yourname.workers.dev"
 ```
 
-Merge that change and the "Ask Gizmo" button appears on the site. Clicking the hero Gizmo opens it too.
+Merge that change and Gizmo starts answering with AI, and you start getting the emails.
 
 Before you switch it on, read the TODO in the "Chat with Gizmo" section of `privacy.html`.
 
 ## Change what Gizmo knows
 
-Edit `SYSTEM` at the top of `worker.js`, then paste the file into the Worker again and deploy. Keep it to facts that are on the website. If prices or the checklist change on the page, change them here too.
+Edit `SYSTEM` at the top of `worker.js`, then paste the file into the Worker again and deploy. Also update the set answers in `js/chat.js`. Keep it to facts that are on the website. If prices or the checklist change on the page, change them here too.
 
 When you buy the FreshLease domain, add it to `ALLOWED_ORIGINS`, for example `https://freshlease.co.uk,https://www.freshlease.co.uk`.
 
