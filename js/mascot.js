@@ -11,13 +11,19 @@ if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       camAngle: .3,
       cam: { y: 2.5, d: 11.6, look: 2.2 },                     // pulled back so jumps and flips stay in frame
       pixelRatio: Math.min(Math.max(devicePixelRatio || 1, 1) * 1.25, 2),
-      onClick: () => gizmo && gizmo.move(Math.random() < .5 ? 'flip' : 'hop'),
+      onClick: () => {
+        const chat = document.querySelector('[data-chat]');
+        if (chat && !chat.hidden) window.dispatchEvent(new Event('gizmo:ask'));   // open "Ask Gizmo"
+        else if (gizmo) gizmo.move(Math.random() < .5 ? 'flip' : 'hop');
+      },
     });
     if (gizmo) {
       requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-live')));
       const routine = ['hop', 'spray', 'dance', 'spin', 'spray', 'skip', 'flip', 'spray', 'moonwalk', 'wave', 'shimmy', 'spray'];
       const wait = ms => new Promise(r => setTimeout(r, ms));
       let i = 0;
+      // He waves when someone opens the chat
+      window.addEventListener('gizmo:wave', () => { if (!gizmo.isBusy()) gizmo.move('wave'); });
       (async () => {
         await wait(900);
         for (;;) {

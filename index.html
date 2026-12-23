@@ -39,6 +39,7 @@
 </script>
 <script src="js/config.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/chat.js" defer></script>
 <script type="importmap">{ "imports": { "three": "./mascot/lib/three.module.min.js" } }</script>
 <script type="module" src="js/mascot.js"></script>
 </head>
@@ -321,6 +322,34 @@
     <p>&copy; <span data-year>2026</span> FreshLease &middot; <a href="privacy.html">Privacy notice</a></p>
   </div>
 </footer>
+
+<div class="chat" data-chat data-needs="chatUrl" hidden>
+  <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle>
+    <img src="img/gizmo-face.webp" width="48" height="48" alt="">
+    <span>Ask Gizmo</span>
+  </button>
+  <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" hidden>
+    <header class="chat-head">
+      <img src="img/gizmo-face.webp" width="40" height="40" alt="">
+      <div>
+        <h2 id="chat-title">Ask Gizmo</h2>
+        <p>AI assistant. Answers can be wrong.</p>
+      </div>
+      <button class="chat-close" type="button" aria-label="Close chat" data-chat-close>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <ol class="chat-log" aria-live="polite" aria-label="Chat messages" tabindex="0" data-chat-log>
+      <li class="chat-msg from-gizmo">Hi, I&rsquo;m Gizmo! Ask me about our cleans, what&rsquo;s included, prices or how booking works.</li>
+    </ol>
+    <form class="chat-form" data-chat-form>
+      <label class="visually-hidden" for="chat-input">Your question</label>
+      <input id="chat-input" name="q" type="text" maxlength="500" autocomplete="off" placeholder="Type your question" required>
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+    <p class="chat-note">Gizmo&rsquo;s replies are written by AI. FreshLease gets a copy of this chat. Please don&rsquo;t share payment details. <a href="privacy.html#chat">Privacy notice</a></p>
+  </section>
+</div>
 
 <div class="action-bar" aria-label="Quick contact">
   <a class="btn btn-outline" href="tel:PHONE_NUMBER" data-link="tel" data-needs="phoneDial" hidden>

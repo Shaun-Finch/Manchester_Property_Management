@@ -20,5 +20,9 @@ window.SITE_SETTINGS = {
 
   // Formspree form ID (the part after formspree.io/f/). Set the form's email to your enquiry inbox in Formspree.
   // While this is empty, the form opens the customer's email app with their request filled in instead.
-  formspreeId: ""
+  formspreeId: "",
+
+  // Web address of the "Ask Gizmo" chat server (the Cloudflare Worker in chat/), e.g. "https://freshlease-chat.yourname.workers.dev".
+  // The chat button stays hidden until this is set. See chat/README.md.
+  chatUrl: ""
 };

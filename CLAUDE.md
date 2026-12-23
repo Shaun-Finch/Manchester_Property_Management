@@ -35,6 +35,7 @@ All contact and business details live in `js/config.js`, and `js/main.js` fills 
 - `businessName`
 - `companyNumber`
 - `formspreeId`
+- `chatUrl` (the "Ask Gizmo" chat server)
 
 Anything that depends on a setting carries `data-needs="<setting>"` and the `hidden` attribute. `main.js` shows it only once the setting is filled in. While there's no phone number and no email, the contact panel says they're being set up.
 
@@ -49,6 +50,13 @@ The link tokens `tel:PHONE_NUMBER` and `mailto:ENQUIRY_EMAIL` stay in the HTML u
 - Hidden fields are disabled, so they aren't sent.
 - **Spam:** a `_gotcha` honeypot field.
 - **Privacy:** the form links to `privacy.html`, which must match what the form collects.
+
+## The "Ask Gizmo" chat
+
+- An AI chat (Claude) that answers questions about our cleans. The browser part is `js/chat.js`. The server is a Cloudflare Worker, `chat/worker.js`, which holds the API key as a Worker secret and emails the owner a copy of every message. Setup is in `chat/README.md`.
+- The chat stays hidden until `chatUrl` is set.
+- Gizmo knows only the facts in `SYSTEM` in `chat/worker.js`. Keep them in step with the page. The same hard rules apply: nothing invented, no insurance or vetting claims, no availability promises.
+- Always label it as an AI, and keep the privacy notice's "Chat with Gizmo" section in step with what it collects.
 
 ## House style
 
