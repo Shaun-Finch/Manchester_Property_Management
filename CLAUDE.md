@@ -54,8 +54,8 @@ The link tokens `tel:PHONE_NUMBER` and `mailto:ENQUIRY_EMAIL` stay in the HTML u
 ## The "Ask Gizmo" chat
 
 - An AI chat (Claude) that answers questions about our cleans. The browser part is `js/chat.js`. The server is a Cloudflare Worker, `chat/worker.js`, which holds the API key as a Worker secret and emails the owner a copy of every message. Setup is in `chat/README.md`.
-- The chat stays hidden until `chatUrl` is set.
-- Gizmo knows only the facts in `SYSTEM` in `chat/worker.js`. Keep them in step with the page. The same hard rules apply: nothing invented, no insurance or vetting claims, no availability promises.
+- The Gizmo icon in the bottom right opens it. Until `chatUrl` is set, Gizmo gives set answers from the page (in `answer()` in `js/chat.js`) and nothing is sent anywhere. Once it's set, he answers with AI and the owner gets emails.
+- Gizmo knows only the facts in `SYSTEM` in `chat/worker.js` and the set answers in `js/chat.js`. Keep both in step with the page. The same hard rules apply: nothing invented, no insurance or vetting claims, no availability promises.
 - Always label it as an AI, and keep the privacy notice's "Chat with Gizmo" section in step with what it collects.
 
 ## House style
