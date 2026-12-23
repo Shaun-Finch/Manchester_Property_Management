@@ -39,6 +39,8 @@
 </script>
 <script src="js/config.js" defer></script>
 <script src="js/main.js" defer></script>
+<script type="importmap">{ "imports": { "three": "./mascot/lib/three.module.min.js" } }</script>
+<script type="module" src="js/mascot.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -78,8 +80,9 @@
       </div>
       <p class="hero-note">Book the clean with us. We send the cleaner and agree how they get in.<span data-needs="hours" hidden><br><strong>Phone lines:</strong> <span data-setting="hours"></span></span></p>
     </div>
-    <div class="hero-art">
+    <div class="hero-art mascot" data-mascot>
       <img src="img/gizmo-cleaner.webp" width="594" height="799" alt="Gizmo, the FreshLease robot mascot, in pink scrubs with goggles on his head, holding a FreshLease spray bottle" fetchpriority="high">
+      <div class="mascot-stage" aria-hidden="true"></div>
     </div>
   </div>
 </section>

@@ -88,6 +88,12 @@ a:hover { color: var(--brand-dark); }
 .hero-note { font-size: 0.97rem; color: var(--mute); margin: 0; }
 .hero-art { max-width: 24rem; width: 100%; margin: 0 auto; }
 .hero-art img { display: block; width: 100%; height: auto; }
+/* Gizmo: a still image first, then the live 3D Gizmo jumping around once it has loaded */
+.mascot { position: relative; max-width: 15rem; aspect-ratio: 4 / 5; }
+.mascot img { position: absolute; left: 12%; bottom: 8%; width: 76%; transition: opacity .4s; }
+.mascot-stage { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; }
+.mascot.is-live img { opacity: 0; }
+.mascot.is-live .mascot-stage { opacity: 1; }
 
 /* ---------- Cards ---------- */
 .grid { display: grid; gap: 1rem; }
@@ -200,6 +206,7 @@ input[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true]
   .section { padding: 4.75rem 0; }
   .hero { padding: 3.75rem 0 4.25rem; }
   .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 3rem; }
+  .mascot { max-width: 20rem; }
   .grid-3, .rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .steps li { padding: 4.4rem 1.5rem 1.5rem; }
