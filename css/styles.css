@@ -189,12 +189,12 @@ input[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true]
 /* Ask Gizmo chat */
 .chat { position: fixed; right: var(--gutter); bottom: calc(5rem + env(safe-area-inset-bottom)); z-index: 70; }
 .chat-toggle {
-  display: block; width: 64px; height: 64px; padding: 2px;
-  background: #fff; border: 2px solid var(--brand); border-radius: 0;
-  cursor: pointer; box-shadow: 0 8px 22px rgba(46, 34, 48, 0.2); transition: transform .15s;
+  display: flex; align-items: center; gap: 0.6rem; min-height: 64px; padding: 2px 1rem 2px 2px;
+  background: #fff; color: var(--brand); border: 2px solid var(--brand); border-radius: 0;
+  font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 8px 22px rgba(46, 34, 48, 0.2); transition: transform .15s;
 }
 .chat-toggle img { display: block; width: 56px; height: 56px; background: var(--tint); }
-.chat-toggle:hover { transform: translateY(-2px); }
+.chat-toggle:hover { transform: translateY(-2px); background: var(--soft); }
 .chat-toggle[aria-expanded="true"] { display: none; }
 .chat-panel {
   position: fixed; left: var(--gutter); right: var(--gutter); bottom: calc(5rem + env(safe-area-inset-bottom));
