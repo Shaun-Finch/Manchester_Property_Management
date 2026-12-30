@@ -79,7 +79,15 @@
     var carpet = /carpet/.test(q);
     var pricey = /price|cost|how much|quote|£|charge|rate/.test(q);
 
-    if (/insur|dbs|vetted|check(ed)? cleaner|guarantee|deposit back|accredit|review/.test(q))
+    if (/insur/.test(q))
+      return "Yes, we hold public liability insurance.";
+    if (/re-?clean|missed|guarantee|inventory|clerk|not happy/.test(q))
+      return "If the inventory clerk flags something we missed, we come back and clean it again, free.";
+    if (/photo|picture|evidence|proof/.test(q))
+      return "We take before and after photos of each room, to help settle any deposit questions.";
+    if (/no.?show|cancel|\bill\b|sick|drop(s|ped)? out|let (me |us )?down|reliab|can'?t make it|doesn'?t turn up/.test(q))
+      return "If your cleaner can't make it, we send another, so your check-out stays on track.";
+    if (/dbs|vetted|check(ed)? cleaner|deposit back|accredit|review/.test(q))
       return "I can't answer that one here, sorry. " + askLine();
     if (/rubbish|junk|waste|furniture|clear(ance)?|left behind|tip\b|skip/.test(q))
       return "Taking away rubbish, furniture or items left in the property isn't included, sorry. We clean the property once it's empty.";
@@ -104,10 +112,10 @@
       return "We clean windows on the inside, plus the sills and frames.";
     if (/include|what do you (do|clean)|checklist|deep clean|bedroom|living/.test(q))
       return "It's a deep clean, room by room: the kitchen (cupboards inside and out, hob, sink, tiles), the bathroom (limescale off, toilet, shower, bath), and bedrooms and living areas (skirting boards, doors, switches, wardrobes inside, windows inside, floors). Oven, carpets and fridge are extras. The full list is in \"What's included\" on this page.";
-    if (/key|access|concierge|get in/.test(q))
+    if (/\bkeys?\b|access|concierge|\bget in\b/.test(q))
       return "Tell us about keys and access on the [booking form]. We agree how our cleaner gets in when we confirm the date: keys from the letting agent, the concierge or you.";
     if (/agent|agency|account|invoice|portfolio|several|multiple/.test(q))
-      return "Letting agents can book and pay on the [booking form], and we agree key collection with you. Booking cleans for several properties? " + askLine();
+      return "Letting agents can book and pay on the [booking form], and we agree key collection with you. Agents can also open an account and get one invoice a month for all their properties. " + askLine();
     if (/where|area|cover|manchester|salford|stockport|trafford|postcode|near/.test(q))
       return "We clean across Manchester. Not sure about your postcode? " + askLine();
     if (/available|availability|when|date|today|tomorrow|weekend|soon|how long|book/.test(q))
