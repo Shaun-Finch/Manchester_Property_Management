@@ -17,6 +17,7 @@ Open `js/config.js` and fill in the settings. Anything left empty stays hidden o
 | `businessName` | Who runs FreshLease, e.g. `Jane Smith, trading as FreshLease` or `FreshLease Ltd` |
 | `companyNumber` | Companies House number, only if it's a limited company |
 | `formspreeId` | Your Formspree form ID (see below) |
+| `bookStudio`, `book1Bed`, `book2Bed`, `book3Bed` | Your Stripe Payment Links (see below) |
 
 Then, for search engines, replace the link tokens `tel:PHONE_NUMBER` and `mailto:ENQUIRY_EMAIL` in `index.html`, `privacy.html` and `404.html` with the real values.
 
@@ -32,6 +33,15 @@ Until then, the form opens the customer's email app with their request filled in
 ## Prices
 
 Prices are written in the Prices section of `index.html`. Change them there.
+
+## Online booking (Stripe)
+
+Each price has a **Book now** button. Until you add a Stripe link, it opens the quote form with that size picked.
+
+1. In the Stripe Dashboard, go to **Payment Links** and create one link per size: Studio £150, 1 bedroom £175, 2 bedrooms £215, 3 bedrooms £265.
+2. On each link, add the extras as optional items (oven £45, carpet per room £30, fridge or freezer £25). Collect the customer's phone number, and add custom fields for the property postcode and the date it's empty.
+3. Paste the links into `bookStudio`, `book1Bed`, `book2Bed` and `book3Bed` in `js/config.js`.
+4. Before going live, update "How it works", Gizmo's answers (`js/chat.js` and `chat/worker.js`) and the privacy notice's "Paying online" section, and add your cancellation and refund terms.
 
 ## Domain
 
