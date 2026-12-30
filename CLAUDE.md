@@ -2,7 +2,7 @@
 
 This is the website for FreshLease, an end of tenancy cleaning company in Manchester. It's a static site on GitHub Pages: plain HTML, CSS and a little vanilla JavaScript, with no framework and no build step.
 
-The site is one landing page (`index.html`), plus `privacy.html` and `404.html`. Its aim is that a letting agent, landlord or tenant can ask for a quote in under two minutes.
+The site is one landing page (`index.html`), plus `privacy.html` and `404.html`. Its aim is that a letting agent, landlord or tenant can book and pay for a clean in a few minutes.
 
 ## What the business does
 
@@ -34,23 +34,22 @@ All contact and business details live in `js/config.js`, and `js/main.js` fills 
 - `hours`
 - `businessName`
 - `companyNumber`
-- `formspreeId`
 - `chatUrl` (the "Ask Gizmo" chat server)
-- `bookStudio`, `book1Bed`, `book2Bed`, `book3Bed` (Stripe Payment Links for the "Book now" buttons under each price; until set, each opens the quote form with that size picked)
+- `payUrl` (the payment server in `pay/`, which opens Stripe Checkout)
 
 Anything that depends on a setting carries `data-needs="<setting>"` and the `hidden` attribute. `main.js` shows it only once the setting is filled in. While there's no phone number and no email, the contact panel says they're being set up.
 
 The link tokens `tel:PHONE_NUMBER` and `mailto:ENQUIRY_EMAIL` stay in the HTML until real values arrive.
 
-## The quote form
+## The booking form
 
-- **Delivery:** it posts to Formspree using `formspreeId`. While that's empty, it opens the customer's email app with the request filled in, addressed to `enquiryEmail`. With neither set, it says online requests aren't switched on yet.
-- **Confirmation:** show the success message only after Formspree accepts the request. On failure, keep the form filled in and offer only the contact routes that exist.
-- **Required:** who's booking (letting agent, landlord or tenant), agency name (agents only), name, reply method plus the matching phone or email, property postcode, property size.
-- **Optional:** extras, when the property is empty, keys and access.
-- Hidden fields are disabled, so they aren't sent.
-- **Spam:** a `_gotcha` honeypot field.
-- **Privacy:** the form links to `privacy.html`, which must match what the form collects.
+- **Fields:** property size (dropdown with prices), add-ons (oven, fridge or freezer, carpets by number of rooms), a live total, who's booking (letting agent, landlord or tenant), agency name (agents only), name, email, phone, property address, postcode, preferred clean date, and keys and access (optional). The Book now buttons under the prices pick the size.
+- **Payment:** on submit it posts the booking to `payUrl` + `/checkout`. `pay/worker.js` checks it, works out the price from its own price list (never the browser's), and returns a Stripe Checkout link. Stripe sends people back to `/?booked=1#book` (thank-you message) or `/?cancelled=1#book` (form refilled). A Stripe webhook to `/webhook` emails the owner each paid booking. Setup is in `pay/README.md`.
+- **Without `payUrl`:** it opens the customer's email app with the booking filled in, addressed to `enquiryEmail`, and says online payment isn't switched on yet.
+- **Prices** live in three places: the Prices section, the form's dropdown and `pay/worker.js`. Keep them in step.
+- Hidden fields are disabled, so they aren't sent. **Spam:** a `_gotcha` honeypot field.
+- **Privacy:** the form links to `privacy.html`, which must match what the form collects and who it's shared with.
+- Bespoke requests (4 bedrooms or more, extra work) go to the email in the footer.
 
 ## The "Ask Gizmo" chat
 
@@ -78,7 +77,7 @@ The link tokens `tel:PHONE_NUMBER` and `mailto:ENQUIRY_EMAIL` stay in the HTML u
 - Header and footer share one scheme: `--ink` background, light text, and the wordmark "Fresh**Lease**" in white with "Lease" in `--soap`. No icon next to it in the header. The soap bar favicon is only for the browser tab.
 - Square corners: every box, card, button and form field has straight 90 degree edges (`--radius: 0`). Don't add rounded corners.
 - Font: Montserrat everywhere, including the main title and Gizmo's name badge. Self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
-- Mobile first. On phones a sticky bar keeps "Get a quote" (and Call, once a number is set) in reach.
+- Mobile first. On phones a sticky bar keeps "Book now" (and Call, once a number is set) in reach.
 - Accessibility: tap targets of at least 44px, visible labels, visible focus states and WCAG AA contrast.
 
 ## Domain
@@ -90,6 +89,6 @@ The site is served at fresh-lease.co.uk (see `CNAME`). The domain is registered 
 1. View each changed page at 390 × 844 and 1440 × 900. Check there's no sideways scroll and nothing is cut off.
 2. Check there are no broken links or anchors and no console errors.
 3. Run an accessibility check (axe or Lighthouse) and fix serious issues.
-4. Test the form: validation, the agent-only field, the email fallback, Formspree success and failure (mocked), and the message when nothing is set up.
+4. Test the booking form: validation, the agent-only field, the total, the email fallback, and the Stripe redirect, cancel and failure (mocked). Test `pay/worker.js` with Stripe mocked.
 5. Read the diff against the request. Remove anything that wasn't asked for.
 6. List every setting still empty for the owner.

@@ -24,20 +24,6 @@
   document.querySelectorAll("[data-contact-soon]").forEach(function (el) { el.hidden = anyContact; });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  // ---------- Book now buttons ----------
-  // Each goes to its Stripe Payment Link once set. Until then it opens the quote form with that size picked.
-  var isLink = function (v) { return isSet(v) && /^https:\/\//.test(v.trim()); };
-  var anyBook = ["bookStudio", "book1Bed", "book2Bed", "book3Bed"].some(function (k) { return isLink(S[k]); });
-  document.querySelectorAll("[data-book]").forEach(function (a) {
-    var url = S[a.getAttribute("data-book")];
-    if (isLink(url)) { a.href = url.trim(); return; }
-    a.addEventListener("click", function () {
-      var size = document.getElementById("f-size");
-      if (size) size.value = a.getAttribute("data-size");
-    });
-  });
-  document.querySelectorAll("[data-book-live]").forEach(function (el) { el.hidden = !anyBook; });
-
   // ---------- Promo video ----------
   // Plays muted on a loop. Visitors can pause it or turn the music on. Paused for people who prefer reduced motion.
   var video = document.querySelector("[data-hero-video]");
@@ -79,31 +65,23 @@
     sync();
   });
 
-  // ---------- Quote form ----------
-  var form = document.getElementById("quote-form");
+  // ---------- Booking form ----------
+  // Size and add-ons give a live total. On submit the details go to the payment server (pay/worker.js), which
+  // works out the price itself and sends the visitor to Stripe Checkout. Without payUrl, it opens an email instead.
+  var form = document.getElementById("book-form");
   if (!form) return;
-  form.setAttribute("novalidate", "");
-
   var status = document.getElementById("form-status");
   var submit = document.getElementById("f-submit");
-  var subject = form.querySelector('[name="_subject"]');
+  var totalEl = document.getElementById("book-total");
+  var sizeSel = document.getElementById("f-size");
+  var carpets = document.getElementById("f-carpets");
+  var dateIn = document.getElementById("f-date");
+  var SAVED = "freshleaseBooking";
 
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text) e.textContent = text;
-    return e;
-  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function link(href, text) { var a = el("a", "", text); a.href = href; return a; }
-  function para(parts) {
-    var p = el("p");
-    parts.forEach(function (x) { p.appendChild(typeof x === "string" ? document.createTextNode(x) : x); });
-    return p;
-  }
-  function phoneLink() { return "tel:" + S.phoneDial.replace(/\s+/g, ""); }
-  function phoneText() { return isSet(S.phoneDisplay) ? S.phoneDisplay : S.phoneDial; }
+  function para(parts) { var p = el("p"); parts.forEach(function (x) { p.appendChild(typeof x === "string" ? document.createTextNode(x) : x); }); return p; }
   function checked(name) { var r = form.querySelector('[name="' + name + '"]:checked'); return r ? r.value : ""; }
-
   function showStatus(kind, nodes) {
     status.innerHTML = "";
     var box = el("div", "status-box " + kind);
@@ -112,79 +90,77 @@
     status.focus({ preventScroll: true });
     status.scrollIntoView({ block: "center", behavior: "smooth" });
   }
-  // Only offers the contact routes that are actually set up.
-  function contactAlternative() {
-    var phone = isSet(S.phoneDial), email = isSet(S.enquiryEmail);
-    var emailLink = email ? link("mailto:" + S.enquiryEmail + "?subject=Quote%20request", S.enquiryEmail) : null;
-    if (phone && email) return para(["Please call ", link(phoneLink(), phoneText()), " or email ", emailLink, "."]);
-    if (phone) return para(["Please call ", link(phoneLink(), phoneText()), "."]);
-    if (email) return para(["Please email ", emailLink, "."]);
-    return para(["Our phone line and email are being set up. Please check back soon."]);
+  function emailLine(lead) {
+    return isSet(S.enquiryEmail) ? para([lead + " email ", link("mailto:" + S.enquiryEmail + "?subject=Booking", S.enquiryEmail), "."]) : para(["Our email is being set up. Please check back soon."]);
   }
 
-  // Who's booking: letting agents also give the agency name.
+  // Earliest date is tomorrow
+  var t = new Date(); t.setDate(t.getDate() + 1);
+  dateIn.min = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+
+  function total() {
+    var opt = sizeSel.options[sizeSel.selectedIndex];
+    var sum = opt && opt.getAttribute("data-price") ? Number(opt.getAttribute("data-price")) : 0;
+    form.querySelectorAll('[name="extras"]:checked').forEach(function (c) { sum += Number(c.getAttribute("data-price")); });
+    sum += 30 * Number(carpets.value || 0);
+    return sum;
+  }
+  function syncTotal() {
+    var sum = total();
+    totalEl.textContent = "£" + sum;
+    submit.textContent = sum && sizeSel.value ? "Continue to payment, £" + sum : "Continue to payment";
+  }
+  form.addEventListener("change", syncTotal);
+
+  // Book now buttons pick the size
+  document.querySelectorAll("[data-book]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      sizeSel.value = a.getAttribute("data-book");
+      clearError(sizeSel);
+      syncTotal();
+    });
+  });
+
+  // Letting agents also give the agency name
   var typeFields = form.querySelectorAll("[data-type]");
   function syncType() {
     var who = checked("customer_type");
     typeFields.forEach(function (f) {
       var on = f.getAttribute("data-type") === who;
       f.hidden = !on;
-      f.querySelectorAll("input, select, textarea").forEach(function (i) { i.disabled = !on; if (!on) clearError(i); });
+      f.querySelectorAll("input").forEach(function (i) { i.disabled = !on; if (!on) clearError(i); });
     });
-    subject.value = who ? "FreshLease: quote request (" + who.toLowerCase() + ")" : "FreshLease: new quote request";
   }
   form.querySelectorAll('[name="customer_type"]').forEach(function (r) {
     r.addEventListener("change", function () { clearError(document.getElementById("f-who")); syncType(); });
-  });
-
-  // Reply method: show the matching phone or email field.
-  var replyFields = form.querySelectorAll("[data-reply]");
-  function syncReply() {
-    var chosen = checked("reply_by");
-    replyFields.forEach(function (f) {
-      var on = f.getAttribute("data-reply") === chosen;
-      f.hidden = !on;
-      var input = f.querySelector("input");
-      input.required = on;
-      input.disabled = !on;
-      if (!on) clearError(input);
-    });
-  }
-  form.querySelectorAll('[name="reply_by"]').forEach(function (r) {
-    r.addEventListener("change", function () { clearError(document.getElementById("f-reply")); syncReply(); });
   });
 
   // Validation with visible messages
   function clearError(target) {
     if (!target) return;
     target.removeAttribute("aria-invalid");
-    var id = target.id + "-err";
-    var msg = document.getElementById(id);
+    var id = target.id + "-err", msg = document.getElementById(id);
     if (msg) msg.remove();
     var d = (target.getAttribute("aria-describedby") || "").split(" ").filter(function (x) { return x && x !== id; });
     if (d.length) target.setAttribute("aria-describedby", d.join(" ")); else target.removeAttribute("aria-describedby");
   }
   function setError(target, text) {
     clearError(target);
-    var id = target.id + "-err";
-    var msg = el("p", "error-msg", text);
+    var id = target.id + "-err", msg = el("p", "error-msg", text);
     msg.id = id;
     if (target.tagName === "FIELDSET") target.appendChild(msg); else target.parentNode.appendChild(msg);
     target.setAttribute("aria-invalid", "true");
     target.setAttribute("aria-describedby", ((target.getAttribute("aria-describedby") || "") + " " + id).trim());
   }
   function validate() {
-    var first = null;
-    [["customer_type", "f-who", "Choose letting agent, landlord or tenant"], ["reply_by", "f-reply", "Choose how we should reply"]].forEach(function (g) {
-      var fs = document.getElementById(g[1]);
-      if (!checked(g[0])) { setError(fs, g[2]); first = first || fs.querySelector("input"); }
-      else clearError(fs);
-    });
-    form.querySelectorAll("input[required]:not([type=radio]), select[required], textarea[required]").forEach(function (f) {
+    var first = null, who = document.getElementById("f-who");
+    form.querySelectorAll("input[required]:not([type=radio]), select[required]").forEach(function (f) {
       if (f.disabled || f.closest("[hidden]")) return;
       if (!f.value.trim() || !f.checkValidity()) { setError(f, f.getAttribute("data-error") || "Fill in this field"); first = first || f; }
       else clearError(f);
     });
+    if (!checked("customer_type")) { setError(who, "Choose letting agent, landlord or tenant"); first = first || who.querySelector("input"); }
+    else clearError(who);
     if (first) first.focus();
     return !first;
   }
@@ -192,68 +168,80 @@
     if (e.target.getAttribute("aria-invalid") === "true" && e.target.value.trim() && e.target.checkValidity()) clearError(e.target);
   });
 
-  function summary() {
+  function details() {
     var fd = new FormData(form);
-    var lines = ["Booking as: " + (fd.get("customer_type") || "")];
-    if (fd.get("customer_type") === "Letting agent") lines.push("Agency: " + (fd.get("agency_name") || ""));
-    lines.push(
-      "Name: " + (fd.get("contact_name") || ""),
-      "Reply by: " + (fd.get("reply_by") || "") + " " + (fd.get("reply_by") === "Email" ? fd.get("email") : fd.get("phone")),
-      "Postcode: " + (fd.get("postcode") || ""),
-      "Property size: " + (fd.get("property_size") || ""),
-      "Extras: " + (fd.getAll("extras").join(", ") || "None"),
-      "When it's empty: " + (fd.get("preferred_date") || "Not given"),
-      "Keys and access: " + (fd.get("access") || "Not given"));
-    return lines.join("\n");
+    return {
+      size: fd.get("size"), extras: fd.getAll("extras"), carpet_rooms: Number(fd.get("carpet_rooms") || 0),
+      customer_type: fd.get("customer_type") || "", agency: fd.get("agency") || "", name: fd.get("name"),
+      email: fd.get("email"), phone: fd.get("phone"), address: fd.get("address"), postcode: fd.get("postcode"),
+      date: fd.get("date"), access: fd.get("access") || ""
+    };
+  }
+  function summary(d) {
+    var size = sizeSel.options[sizeSel.selectedIndex].textContent;
+    var adds = [];
+    form.querySelectorAll('[name="extras"]:checked').forEach(function (c) { adds.push(c.parentNode.textContent.trim()); });
+    if (d.carpet_rooms) adds.push(carpets.options[carpets.selectedIndex].textContent + " of carpets");
+    return ["Property: " + size, "Add-ons: " + (adds.join("; ") || "None"), "Total: £" + total(),
+      "Booking as: " + d.customer_type + (d.agency ? " (" + d.agency + ")" : ""), "Name: " + d.name, "Email: " + d.email,
+      "Phone: " + d.phone, "Address: " + d.address + ", " + d.postcode, "Preferred date: " + d.date,
+      "Keys and access: " + (d.access || "Not given")].join("\n");
   }
 
-  function success() {
-    var by = checked("reply_by") === "Email" ? "email" : "phone";
-    form.querySelectorAll(".field, fieldset, .two-col, #f-submit, .form-small").forEach(function (n) { n.hidden = true; });
-    var icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    icon.setAttribute("viewBox", "0 0 24 24"); icon.setAttribute("aria-hidden", "true");
-    icon.innerHTML = '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
-    showStatus("ok success", [icon, el("h3", "", "Thanks, your quote request has been sent"),
-      para(["We’ll reply by " + by + (isSet(S.hours) ? " during our contact hours (" + S.hours + ")." : ".")]),
-      para(["Nothing is booked yet. We’ll confirm once you’ve agreed the price and date."])]);
-    form.reset();
+  // Back from Stripe
+  var params = new URLSearchParams(location.search);
+  if (params.get("booked") === "1") {
+    try { sessionStorage.removeItem(SAVED); } catch (e) {}
+    form.hidden = true;
+    var done = document.getElementById("book-done");
+    done.hidden = false;
+    setTimeout(function () { done.scrollIntoView({ block: "center" }); done.focus({ preventScroll: true }); }, 50);
+  } else if (params.get("cancelled") === "1") {
+    try {
+      var saved = JSON.parse(sessionStorage.getItem(SAVED) || "null");
+      if (saved) Object.keys(saved).forEach(function (k) {
+        if (k === "extras") form.querySelectorAll('[name="extras"]').forEach(function (c) { c.checked = saved.extras.indexOf(c.value) >= 0; });
+        else if (k === "customer_type") form.querySelectorAll('[name="customer_type"]').forEach(function (r) { r.checked = r.value === saved[k]; });
+        else if (form.elements[k]) form.elements[k].value = saved[k];
+      });
+    } catch (e) {}
+    showStatus("info", [para([el("strong", "", "Payment cancelled. Nothing was charged.")]), para(["Your details are still in the form, so you can try again."])]);
   }
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     status.innerHTML = "";
     if (!validate()) return;
-    if (form.querySelector('[name="_gotcha"]').value) { success(); return; } // spam trap
+    if (form.querySelector('[name="_gotcha"]').value) return; // spam trap
+    var d = details();
 
-    if (isSet(S.formspreeId)) {
+    if (isSet(S.payUrl)) {
       submit.disabled = true;
-      submit.textContent = "Sending…";
-      fetch("https://formspree.io/f/" + encodeURIComponent(S.formspreeId.trim()), {
-        method: "POST", body: new FormData(form), headers: { Accept: "application/json" }
-      }).then(function (res) {
-        if (!res.ok) throw new Error("Not accepted");
-        success();
-      }).catch(function () {
-        showStatus("err", [para([el("strong", "", "Sorry, your request didn’t send.")]), para(["Your details are still in the form, so you can try again."]), contactAlternative()]);
-      }).then(function () {
-        submit.disabled = false;
-        submit.textContent = "Get my quote";
-      });
+      submit.textContent = "Opening secure payment…";
+      try { sessionStorage.setItem(SAVED, JSON.stringify(d)); } catch (err) {}
+      fetch(S.payUrl.trim().replace(/\/$/, "") + "/checkout", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d)
+      }).then(function (res) { return res.json().then(function (j) { if (!res.ok || !j.url) throw new Error(j.error || "failed"); return j; }); })
+        .then(function (j) { window.location.href = j.url; })
+        .catch(function () {
+          submit.disabled = false; syncTotal();
+          showStatus("err", [para([el("strong", "", "Sorry, we couldn’t open the payment page.")]), para(["Nothing was charged and your details are still in the form, so you can try again."]), emailLine("Or")]);
+        });
       return;
     }
 
-    // No form service set up yet: open the customer's email app with the request filled in.
+    // Online payment not switched on yet: send the booking by email instead.
     if (isSet(S.enquiryEmail)) {
-      var href = "mailto:" + S.enquiryEmail + "?subject=" + encodeURIComponent(subject.value) + "&body=" + encodeURIComponent(summary());
-      showStatus("info", [para([el("strong", "", "Your email app should now open with your request filled in.")]),
-        para(["Press send in your email app to deliver it to " + S.enquiryEmail + ". Nothing is sent until you do."]),
-        para(isSet(S.phoneDial) ? ["Nothing opened? ", link(href, "Open the email again"), " or call ", link(phoneLink(), phoneText()), "."] : ["Nothing opened? ", link(href, "Open the email again"), "."])]);
+      var href = "mailto:" + S.enquiryEmail + "?subject=" + encodeURIComponent("Booking: " + sizeSel.options[sizeSel.selectedIndex].textContent) + "&body=" + encodeURIComponent(summary(d));
+      showStatus("info", [para([el("strong", "", "Online payment isn’t switched on yet.")]),
+        para(["Your email app should now open with your booking filled in. Press send, and we’ll reply to confirm the date and take payment."]),
+        para(["Nothing opened? ", link(href, "Open the email again"), "."])]);
       window.location.href = href;
     } else {
-      showStatus("err", [para([el("strong", "", "Online requests aren’t switched on yet.")]), contactAlternative()]);
+      showStatus("err", [para([el("strong", "", "Online booking isn’t switched on yet.")]), para(["Please check back soon."])]);
     }
   });
 
   syncType();
-  syncReply();
+  syncTotal();
 })();
