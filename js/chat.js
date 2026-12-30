@@ -143,7 +143,8 @@
   toggle.addEventListener("click", open);
   box.querySelector("[data-chat-close]").addEventListener("click", close);
   panel.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-  window.addEventListener("gizmo:ask", open);   // clicking the hero Gizmo opens the chat
+  window.addEventListener("gizmo:ask", open);   // clicking Gizmo opens the chat
+  document.querySelectorAll("[data-open-chat]").forEach(function (b) { b.addEventListener("click", open); });
   atLimit();
 
   function ask(q) {

@@ -1,9 +1,14 @@
-// Gizmo, the FreshLease mascot: swaps the still image for the live 3D Gizmo, who jumps, dances and sprays.
+// Gizmo, the FreshLease mascot, in the "Ask Gizmo for help" section: swaps the still image for the live 3D Gizmo, who jumps, dances and sprays.
 // Skipped for people who prefer reduced motion, and if the browser can't draw 3D. The still image stays then.
 const box = document.querySelector('[data-mascot]');
 if (box && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   try {
-    await document.fonts.load('800 40px Nunito');              // his name badge and bottle label use Nunito
+    // He's near the bottom of the page, so load him only when someone scrolls close
+    await new Promise(go => {
+      const io = new IntersectionObserver(seen => { if (seen.some(s => s.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '600px 0px' });
+      io.observe(box);
+    });
+    await document.fonts.load('800 40px Montserrat');          // his name badge and bottle label use Montserrat
     const { createAvatar } = await import('../mascot/gizmo-cleaner.js');
     const stage = box.querySelector('.mascot-stage');
     let gizmo = null;

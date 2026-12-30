@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex">
 <title>Render Gizmo</title>
 <style>
-  @font-face { font-family: Nunito; font-weight: 800; src: url(../fonts/nunito-latin-800-normal.woff2); }
+  @font-face { font-family: Montserrat; font-weight: 800; src: url(../fonts/montserrat-latin-800-normal.woff2); }
   html, body { margin: 0; background: #FFF5F8; font-family: system-ui, sans-serif; }
   #el { width: 900px; height: 1100px; }
 </style>
@@ -16,7 +16,7 @@
 <script type="module">
 // Renders Gizmo once, crops to him, and puts a transparent WebP in window.__webp (render.cjs saves it).
 // Open in a browser to preview. ?ang=0.3 turns the camera (radians).
-await document.fonts.load('800 40px Nunito');
+await document.fonts.load('800 40px Montserrat');
 const { createAvatar } = await import('./gizmo-cleaner.js');
 const ang = +(new URLSearchParams(location.search).get('ang') || .3);
 const a = createAvatar(document.getElementById('el'), { manual: true, noAdapt: true, pixelRatio: 2, camAngle: ang, mistAlways: true });
