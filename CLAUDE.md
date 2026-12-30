@@ -36,6 +36,7 @@ All contact and business details live in `js/config.js`, and `js/main.js` fills 
 - `companyNumber`
 - `formspreeId`
 - `chatUrl` (the "Ask Gizmo" chat server)
+- `bookStudio`, `book1Bed`, `book2Bed`, `book3Bed` (Stripe Payment Links for the "Book now" buttons under each price; until set, each opens the quote form with that size picked)
 
 Anything that depends on a setting carries `data-needs="<setting>"` and the `hidden` attribute. `main.js` shows it only once the setting is filled in. While there's no phone number and no email, the contact panel says they're being set up.
 

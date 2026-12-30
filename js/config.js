@@ -24,5 +24,12 @@ window.SITE_SETTINGS = {
 
   // Web address of the "Ask Gizmo" chat server (the Cloudflare Worker in chat/), e.g. "https://freshlease-chat.yourname.workers.dev".
   // The chat button stays hidden until this is set. See chat/README.md.
-  chatUrl: ""
+  chatUrl: "",
+
+  // Stripe Payment Links for the "Book now" buttons, one per property size, e.g. "https://buy.stripe.com/...".
+  // While a link is empty, its button goes to the quote form with that size picked instead.
+  bookStudio: "",
+  book1Bed: "",
+  book2Bed: "",
+  book3Bed: ""
 };

@@ -24,6 +24,20 @@
   document.querySelectorAll("[data-contact-soon]").forEach(function (el) { el.hidden = anyContact; });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  // ---------- Book now buttons ----------
+  // Each goes to its Stripe Payment Link once set. Until then it opens the quote form with that size picked.
+  var isLink = function (v) { return isSet(v) && /^https:\/\//.test(v.trim()); };
+  var anyBook = ["bookStudio", "book1Bed", "book2Bed", "book3Bed"].some(function (k) { return isLink(S[k]); });
+  document.querySelectorAll("[data-book]").forEach(function (a) {
+    var url = S[a.getAttribute("data-book")];
+    if (isLink(url)) { a.href = url.trim(); return; }
+    a.addEventListener("click", function () {
+      var size = document.getElementById("f-size");
+      if (size) size.value = a.getAttribute("data-size");
+    });
+  });
+  document.querySelectorAll("[data-book-live]").forEach(function (el) { el.hidden = !anyBook; });
+
   // ---------- Promo video ----------
   // Plays muted on a loop. Visitors can pause it or turn the music on. Paused for people who prefer reduced motion.
   var video = document.querySelector("[data-hero-video]");
