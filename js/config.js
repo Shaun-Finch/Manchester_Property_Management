@@ -7,7 +7,7 @@ window.SITE_SETTINGS = {
   phoneDial: "",
 
   // Where quote requests go (also used by the email link)
-  enquiryEmail: "",
+  enquiryEmail: "fresh.lease@gmail.com",
 
   // When you answer the phone and reply to enquiries, e.g. "Monday to Saturday, 8am to 6pm"
   hours: "",

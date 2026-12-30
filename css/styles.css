@@ -128,6 +128,9 @@ a:hover { color: var(--brand-dark); }
 .price-card h3 { font-size: 1.05rem; color: var(--mute); margin-bottom: 0.25rem; }
 .price { font-size: 2.1rem; font-weight: 800; color: var(--brand); line-height: 1.1; margin: 0; }
 .btn-book { width: 100%; margin-top: 1rem; padding-left: 0.5rem; padding-right: 0.5rem; white-space: nowrap; }
+/* Baby pink, with dark text for contrast */
+.btn-book.btn-primary { background: var(--soap); color: var(--ink); box-shadow: 0 6px 16px rgba(232, 120, 159, 0.25); }
+.btn-book.btn-primary:hover { background: #F4A2BF; color: var(--ink); }
 .extras { margin-top: 1.75rem; }
 .extras h3 { margin-bottom: 0.75rem; }
 .extras-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
