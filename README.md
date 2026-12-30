@@ -35,8 +35,9 @@ Prices are written in the Prices section of `index.html`. Change them there.
 
 ## Domain
 
-The site is still served at https://quarterfix.uk/ (the `CNAME` file). When you buy the FreshLease domain:
+The site is served at https://fresh-lease.co.uk/ (the `CNAME` file). The domain is registered at one.com. Its DNS records point at GitHub Pages:
 
-1. At your domain provider, add four `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`, and a `CNAME` record for `www` pointing to `shaun-finch.github.io`.
-2. Put the new domain in the `CNAME` file, and replace `https://quarterfix.uk/` in the three pages, `sitemap.xml` and `robots.txt`.
-3. In **Settings > Pages**, check the custom domain and tick **Enforce HTTPS**.
+- four `A` records for `@`: `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
+- a `CNAME` record for `www`: `shaun-finch.github.io`
+
+If the domain ever changes, put the new one in `CNAME`, replace the old address in the three pages, `sitemap.xml` and `robots.txt`, update `ALLOWED_ORIGINS` on the chat Worker, and check **Settings > Pages** (tick **Enforce HTTPS**).

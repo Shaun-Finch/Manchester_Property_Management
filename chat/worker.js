@@ -4,7 +4,7 @@
 //
 // Settings on the Worker (Settings > Variables and Secrets):
 //   ANTHROPIC_API_KEY  secret  your Claude API key
-//   ALLOWED_ORIGINS    text    sites allowed to use the chat, comma separated, e.g. https://quarterfix.uk,https://www.quarterfix.uk
+//   ALLOWED_ORIGINS    text    sites allowed to use the chat, comma separated, e.g. https://fresh-lease.co.uk,https://www.fresh-lease.co.uk
 //   RESEND_API_KEY     secret  optional: Resend key, so every message is emailed to you
 //   NOTIFY_EMAIL       secret  optional: the inbox that gets the emails
 //   NOTIFY_FROM        text    optional: sender, e.g. Gizmo <gizmo@yourdomain>. Defaults to Resend's test sender.

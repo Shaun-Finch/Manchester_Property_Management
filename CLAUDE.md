@@ -82,7 +82,7 @@ The link tokens `tel:PHONE_NUMBER` and `mailto:ENQUIRY_EMAIL` stay in the HTML u
 
 ## Domain
 
-The site is still served at quarterfix.uk (see `CNAME`). When the FreshLease domain is bought, change `CNAME`, the canonical and `og:` URLs in the three pages, `sitemap.xml` and `robots.txt`, then set the domain in **Settings > Pages**.
+The site is served at fresh-lease.co.uk (see `CNAME`). The domain is registered at one.com, with its DNS pointing at GitHub Pages: four A records for `@` (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `www` CNAME to `shaun-finch.github.io`. If the domain changes, update `CNAME`, the canonical and `og:` URLs in the three pages, `sitemap.xml`, `robots.txt` and `ALLOWED_ORIGINS` on the chat Worker, then set the domain in **Settings > Pages**.
 
 ## Checks before a pull request
 
