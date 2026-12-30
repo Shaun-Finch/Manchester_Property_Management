@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://quarterfix.uk/sitemap.xml
+Sitemap: https://fresh-lease.co.uk/sitemap.xml

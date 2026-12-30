@@ -38,7 +38,7 @@ Until you add your own domain in Resend, it can only send to the email you signe
    | Name | Type | Value |
    |---|---|---|
    | `ANTHROPIC_API_KEY` | Secret | your Claude key |
-   | `ALLOWED_ORIGINS` | Text | `https://quarterfix.uk,https://www.quarterfix.uk` |
+   | `ALLOWED_ORIGINS` | Text | `https://fresh-lease.co.uk,https://www.fresh-lease.co.uk` |
    | `RESEND_API_KEY` | Secret | your Resend key |
    | `NOTIFY_EMAIL` | Secret | the inbox you signed up to Resend with |
 
@@ -62,7 +62,7 @@ Before you switch it on, read the TODO in the "Chat with Gizmo" section of `priv
 
 Edit `SYSTEM` at the top of `worker.js`, then paste the file into the Worker again and deploy. Also update the set answers in `js/chat.js`. Keep it to facts that are on the website. If prices or the checklist change on the page, change them here too.
 
-When you buy the FreshLease domain, add it to `ALLOWED_ORIGINS`, for example `https://freshlease.co.uk,https://www.freshlease.co.uk`.
+If the site's domain ever changes, update `ALLOWED_ORIGINS` to match.
 
 ## If it isn't working
 
