@@ -6,7 +6,7 @@
 <title>End of tenancy cleaning in Manchester | FreshLease</title>
 <meta name="description" content="Deep cleans between tenancies for letting agents, landlords and tenants across Manchester. Clear fixed prices. Ask for a quote online.">
 <link rel="canonical" href="https://fresh-lease.co.uk/">
-<meta name="theme-color" content="#FFF5F8">
+<meta name="theme-color" content="#2E2230">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FreshLease">
 <meta property="og:locale" content="en_GB">
@@ -21,9 +21,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" href="fonts/oswald-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/nunito-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/nunito-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
 <script type="application/ld+json">
 {
@@ -70,8 +69,8 @@
 <main id="main">
 
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
+  <div class="wrap">
+    <div class="hero-text">
       <span class="eyebrow">End of tenancy cleaning in Manchester</span>
       <h1>A fresh start for every tenancy.</h1>
       <p class="lead">Deep cleans for flats and houses when tenants move out. For letting agents, landlords and tenants across Manchester, at fixed prices by property size.</p>
@@ -81,10 +80,18 @@
       </div>
       <p class="hero-note">Book the clean with us. We send the cleaner and agree how they get in.<span data-needs="hours" hidden><br><strong>Phone lines:</strong> <span data-setting="hours"></span></span></p>
     </div>
-    <div class="hero-art mascot" data-mascot>
-      <img src="img/gizmo-cleaner.webp" width="594" height="799" alt="Gizmo, the FreshLease robot mascot, in pink scrubs with goggles on his head, holding a FreshLease spray bottle" fetchpriority="high">
-      <div class="mascot-stage" aria-hidden="true"></div>
-    </div>
+    <figure class="hero-video">
+      <div class="video-frame">
+        <video data-hero-video autoplay muted loop playsinline preload="auto" poster="img/promo-poster.webp" width="1280" height="720" aria-label="Promo video: a cleaner mops the floor of a bright Manchester city centre apartment, clears limescale from a shower screen, polishes a bathroom tap and finishes the room.">
+          <source src="video/freshlease-promo.mp4" type="video/mp4">
+        </video>
+        <div class="video-controls">
+          <button type="button" data-video-play aria-pressed="false">Pause video</button>
+          <button type="button" data-video-sound aria-pressed="false">Sound on</button>
+        </div>
+      </div>
+      <figcaption>AI-generated promo video. Music written for FreshLease.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -308,6 +315,21 @@
           <p>Booking cleans for several properties? Choose &ldquo;Letting agent&rdquo; on the form and we&rsquo;ll talk about an account.</p>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft gizmo-help" id="ask-gizmo" aria-labelledby="gizmo-h">
+  <div class="wrap gizmo-grid">
+    <div class="mascot" data-mascot>
+      <img src="img/gizmo-cleaner.webp" width="609" height="809" loading="lazy" alt="Gizmo, the FreshLease robot mascot, in pink scrubs with goggles on his head, holding a FreshLease spray bottle">
+      <div class="mascot-stage" aria-hidden="true"></div>
+    </div>
+    <div class="gizmo-text">
+      <span class="eyebrow">Got a question?</span>
+      <h2 id="gizmo-h">Ask Gizmo for help</h2>
+      <p>Gizmo is our robot helper. Ask him about prices, what&rsquo;s included, extras or how booking works, and he&rsquo;ll answer straight away.</p>
+      <button class="btn btn-primary" type="button" data-open-chat>Start chat with Gizmo</button>
     </div>
   </div>
 </section>

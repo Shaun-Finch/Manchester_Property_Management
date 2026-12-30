@@ -327,7 +327,7 @@ export function createAvatar(el, opts = {}) {
   {
     const c = document.createElement('canvas'); c.width = 256; c.height = 96; const g = c.getContext('2d');
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, 256, 96); g.fillStyle = '#C2185B'; g.fillRect(0, 76, 256, 20);
-    g.font = '800 46px Nunito, Arial, sans-serif'; g.textBaseline = 'middle'; const w1 = g.measureText('Fresh').width, w2 = g.measureText('Lease').width, x0 = (256 - w1 - w2) / 2;
+    let fs = 46; g.font = `800 ${fs}px Montserrat, Arial, sans-serif`; if (g.measureText('FreshLease').width > 226) { fs = Math.floor(fs * 226 / g.measureText('FreshLease').width); g.font = `800 ${fs}px Montserrat, Arial, sans-serif`; } g.textBaseline = 'middle'; const w1 = g.measureText('Fresh').width, w2 = g.measureText('Lease').width, x0 = (256 - w1 - w2) / 2;
     g.fillStyle = '#2E2230'; g.fillText('Fresh', x0, 40); g.fillStyle = '#C2185B'; g.fillText('Lease', x0 + w1, 40);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     onTunic(new THREE.Mesh(new THREE.PlaneGeometry(.27, .1), new THREE.MeshStandardMaterial({ map: t, roughness: .5 })), -.25, .1, .01);
@@ -475,7 +475,7 @@ export function createAvatar(el, opts = {}) {
     {
       const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d');
       g.fillStyle = '#ffffff'; g.fillRect(0, 0, 512, 128); g.fillStyle = '#C2185B'; g.fillRect(0, 0, 512, 14); g.fillRect(0, 114, 512, 14);
-      g.font = '800 62px Nunito, Arial, sans-serif'; g.textBaseline = 'middle'; const w1 = g.measureText('Fresh').width, w2 = g.measureText('Lease').width, x0 = (512 - w1 - w2) / 2;
+      let fs = 62; g.font = `800 ${fs}px Montserrat, Arial, sans-serif`; if (g.measureText('FreshLease').width > 448) { fs = Math.floor(fs * 448 / g.measureText('FreshLease').width); g.font = `800 ${fs}px Montserrat, Arial, sans-serif`; } g.textBaseline = 'middle'; const w1 = g.measureText('Fresh').width, w2 = g.measureText('Lease').width, x0 = (512 - w1 - w2) / 2;
       g.fillStyle = '#2E2230'; g.fillText('Fresh', x0, 66); g.fillStyle = '#C2185B'; g.fillText('Lease', x0 + w1, 66);
       const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
       const face = (opts.camAngle || 0) - BOTTLE_YAW;

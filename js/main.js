@@ -24,6 +24,30 @@
   document.querySelectorAll("[data-contact-soon]").forEach(function (el) { el.hidden = anyContact; });
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  // ---------- Promo video ----------
+  // Plays muted on a loop. Visitors can pause it or turn the music on. Paused for people who prefer reduced motion.
+  var video = document.querySelector("[data-hero-video]");
+  if (video) {
+    var playBtn = document.querySelector("[data-video-play]");
+    var soundBtn = document.querySelector("[data-video-sound]");
+    var syncPlay = function () {
+      var on = !video.paused;
+      playBtn.textContent = on ? "Pause video" : "Play video";
+      playBtn.setAttribute("aria-pressed", on ? "false" : "true");
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { video.removeAttribute("autoplay"); video.pause(); }
+    video.addEventListener("play", syncPlay);
+    video.addEventListener("pause", syncPlay);
+    playBtn.addEventListener("click", function () { if (video.paused) video.play(); else video.pause(); });
+    soundBtn.addEventListener("click", function () {
+      video.muted = !video.muted;
+      soundBtn.textContent = video.muted ? "Sound on" : "Sound off";
+      soundBtn.setAttribute("aria-pressed", video.muted ? "false" : "true");
+      if (!video.muted && video.paused) video.play();
+    });
+    syncPlay();
+  }
+
   // ---------- Photo carousel ----------
   document.querySelectorAll("[data-carousel]").forEach(function (box) {
     var track = box.querySelector(".carousel-track");
