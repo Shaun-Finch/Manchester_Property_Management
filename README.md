@@ -12,36 +12,24 @@ Open `js/config.js` and fill in the settings. Anything left empty stays hidden o
 |---|---|
 | `phoneDisplay` | Your business number as people see it, e.g. `0161 123 4567` |
 | `phoneDial` | The same number for tap-to-call, e.g. `+441611234567` |
-| `enquiryEmail` | The inbox for quote requests |
+| `enquiryEmail` | Your business inbox, shown in the footer |
 | `hours` | Your contact hours |
 | `businessName` | Who runs FreshLease, e.g. `Jane Smith, trading as FreshLease` or `FreshLease Ltd` |
 | `companyNumber` | Companies House number, only if it's a limited company |
-| `formspreeId` | Your Formspree form ID (see below) |
-| `bookStudio`, `book1Bed`, `book2Bed`, `book3Bed` | Your Stripe Payment Links (see below) |
+| `chatUrl` | The "Ask Gizmo" chat server (see `chat/README.md`) |
+| `payUrl` | The payment server (see below) |
 
 Then, for search engines, replace the link tokens `tel:PHONE_NUMBER` and `mailto:ENQUIRY_EMAIL` in `index.html`, `privacy.html` and `404.html` with the real values.
 
-## Set up the quote form (Formspree)
+## Online booking and payment (Stripe)
 
-1. Create a free account at https://formspree.io using your enquiry inbox.
-2. Create a new form. Copy its ID: the part after `formspree.io/f/`.
-3. Paste the ID into `formspreeId` in `js/config.js`.
-4. Send a test request from the live site, then confirm it on Formspree so deliveries start.
+The booking form has a dropdown of property sizes with prices, add-ons and a running total. When it's sent, the customer goes straight to a Stripe payment page for that exact total. The payment server in `pay/` works out the price itself, so nobody can change it in their browser. Setup steps are in `pay/README.md`.
 
-Until then, the form opens the customer's email app with their request filled in, addressed to `enquiryEmail`.
+Until `payUrl` is set, the form opens the customer's email app with their booking filled in, addressed to `enquiryEmail`.
 
 ## Prices
 
-Prices are written in the Prices section of `index.html`. Change them there.
-
-## Online booking (Stripe)
-
-Each price has a **Book now** button. Until you add a Stripe link, it opens the quote form with that size picked.
-
-1. In the Stripe Dashboard, go to **Payment Links** and create one link per size: Studio £150, 1 bedroom £175, 2 bedrooms £215, 3 bedrooms £265.
-2. On each link, add the extras as optional items (oven £45, carpet per room £30, fridge or freezer £25). Collect the customer's phone number, and add custom fields for the property postcode and the date it's empty.
-3. Paste the links into `bookStudio`, `book1Bed`, `book2Bed` and `book3Bed` in `js/config.js`.
-4. Before going live, update "How it works", Gizmo's answers (`js/chat.js` and `chat/worker.js`) and the privacy notice's "Paying online" section, and add your cancellation and refund terms.
+Prices are in three places: the Prices section and the booking form's dropdown in `index.html`, and `SIZES`, `EXTRAS` and `CARPET` in `pay/worker.js` (what Stripe actually charges). Change all three together, and Gizmo's answers too.
 
 ## Domain
 

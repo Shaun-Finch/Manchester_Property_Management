@@ -172,6 +172,11 @@ input[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true]
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form .btn { width: 100%; }
 .form-small { font-size: 0.93rem; color: var(--mute); margin: 0.75rem 0 0; }
+.field .form-small { margin-top: 0.4rem; }
+.book-total { font-size: 1.25rem; margin: 0 0 1.4rem; padding: 0.9rem 1rem; background: var(--tint); }
+.book-total strong { color: var(--brand); font-size: 1.5rem; }
+#book-done { margin-bottom: 1.5rem; }
+.footer-email strong { font-weight: 800; }
 .status-box { border-radius: 0; padding: 1rem 1.15rem; margin-top: 1rem; }
 .status-box p:last-child { margin: 0; }
 .status-box.ok { background: var(--tint); }

@@ -18,18 +18,11 @@ window.SITE_SETTINGS = {
   // Companies House number, only if FreshLease is a limited company.
   companyNumber: "",
 
-  // Formspree form ID (the part after formspree.io/f/). Set the form's email to your enquiry inbox in Formspree.
-  // While this is empty, the form opens the customer's email app with their request filled in instead.
-  formspreeId: "",
-
   // Web address of the "Ask Gizmo" chat server (the Cloudflare Worker in chat/), e.g. "https://freshlease-chat.yourname.workers.dev".
   // The chat button stays hidden until this is set. See chat/README.md.
   chatUrl: "",
 
-  // Stripe Payment Links for the "Book now" buttons, one per property size, e.g. "https://buy.stripe.com/...".
-  // While a link is empty, its button goes to the quote form with that size picked instead.
-  bookStudio: "",
-  book1Bed: "",
-  book2Bed: "",
-  book3Bed: ""
+  // Web address of the payment server (the Cloudflare Worker in pay/), e.g. "https://freshlease-pay.yourname.workers.dev".
+  // It sends people to Stripe to pay for their booking. While this is empty, the booking form emails the booking instead. See pay/README.md.
+  payUrl: ""
 };
