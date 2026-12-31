@@ -24,5 +24,5 @@ window.SITE_SETTINGS = {
 
   // Web address of the payment server (the Cloudflare Worker in pay/), e.g. "https://freshlease-pay.yourname.workers.dev".
   // It sends people to Stripe to pay for their booking. While this is empty, the booking form emails the booking instead. See pay/README.md.
-  payUrl: ""
+  payUrl: "https://freshlease-pay.shaundavidfinch.workers.dev"
 };
