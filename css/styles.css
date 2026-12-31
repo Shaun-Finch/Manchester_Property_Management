@@ -147,10 +147,10 @@ a:hover { color: var(--brand-dark); }
 .contact-grid { display: grid; gap: 2rem; }
 .form { background: var(--paper); border: 1px solid var(--line); border-radius: 0; padding: 1.3rem; box-shadow: 0 8px 24px rgba(194, 24, 91, 0.08); }
 /* The booking form gets a stronger pink than the rest of the page, so it stands out */
-#book-form { background: #FBD5E3; border: 0; box-shadow: 0 12px 30px rgba(194, 24, 91, 0.18); }
+#book-form { background: #CFE8FA; border: 0; box-shadow: 0 12px 30px rgba(40, 110, 170, 0.18); }   /* baby blue, so the form stands out from the pink page */
 #book-form .option, #book-form .book-total { background: var(--paper); }
-#book-form .option:hover { background: var(--soft); }
-#book-form .option:has(input:checked) { background: var(--tint); }
+#book-form .option:hover { background: #F1F8FE; }
+#book-form .option:has(input:checked) { background: #E3F1FC; }
 #book-form .form-small, #book-form .hint, #book-form .optional { color: #5A4A53; }
 #book-form a { color: var(--brand-dark); }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
