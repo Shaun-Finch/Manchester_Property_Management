@@ -2,9 +2,9 @@
 // Anything left empty stays hidden on the site until you fill it in.
 window.SITE_SETTINGS = {
   // Business phone number as people should see it, e.g. "0161 123 4567". Not a personal mobile.
-  phoneDisplay: "",
+  phoneDisplay: "07388 281210",
   // The same number for the tap-to-call link, international format with no spaces, e.g. "+441611234567"
-  phoneDial: "",
+  phoneDial: "+447388281210",
 
   // Where quote requests go (also used by the email link)
   enquiryEmail: "fresh.lease@gmail.com",
