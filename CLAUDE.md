@@ -75,7 +75,7 @@ The link tokens `tel:PHONE_NUMBER` and `mailto:ENQUIRY_EMAIL` stay in the HTML u
   | `--ink` | `#2E2230` | text |
   | `--mute` | `#6A5A63` | secondary text |
 
-- Header and footer share one scheme: `--ink` background, light text, and the wordmark "Fresh**Lease**" in white with "Lease" in `--soap`. No icon next to it in the header. The soap bar favicon is only for the browser tab.
+- Header and footer share one scheme: `--ink` background, light text, and the wordmark "Fresh**Lease**" in white with "Lease" in `--soap`. No icon next to it in the header. The browser tab icon is the sponge emoji from Google's Noto Color Emoji (SIL Open Font Licence 1.1). It's also `img/icon-512.png`, the logo in the page's business data.
 - Square corners: every box, card, button and form field has straight 90 degree edges (`--radius: 0`). Don't add rounded corners.
 - Font: Montserrat everywhere, including the main title and Gizmo's name badge. Self-hosted in `fonts/` under the OFL licence, so there are no Google requests.
 - Mobile first. On phones a sticky bar keeps "Book now" (and Call, once a number is set) in reach.

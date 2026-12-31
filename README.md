@@ -39,3 +39,7 @@ The site is served at https://fresh-lease.co.uk/ (the `CNAME` file). The domain 
 - a `CNAME` record for `www`: `shaun-finch.github.io`
 
 If the domain ever changes, put the new one in `CNAME`, replace the old address in the three pages, `sitemap.xml` and `robots.txt`, update `ALLOWED_ORIGINS` on the chat Worker, and check **Settings > Pages** (tick **Enforce HTTPS**).
+
+## Credits
+
+The browser tab icon is the sponge emoji from Noto Color Emoji by Google, used under the SIL Open Font Licence 1.1.
