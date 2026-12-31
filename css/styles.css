@@ -100,7 +100,7 @@ a:hover { color: var(--brand-dark); }
 .gizmo-grid { display: grid; gap: 1.5rem; align-items: center; justify-items: center; text-align: center; }
 .gizmo-text { max-width: 34rem; }
 .mascot { position: relative; width: 100%; max-width: 15rem; aspect-ratio: 4 / 5; }
-.mascot img { position: absolute; left: 12%; bottom: 8%; width: 76%; height: auto; transition: opacity .4s; }
+.mascot img { position: absolute; left: 26%; bottom: 11.5%; width: 61.5%; height: auto; transition: opacity .4s; }   /* matches the live 3D Gizmo's size and spot, so he doesn't jump when it swaps in */
 .mascot-stage { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; }
 .mascot.is-live img { opacity: 0; }
 .mascot.is-live .mascot-stage { opacity: 1; }
@@ -148,7 +148,7 @@ a:hover { color: var(--brand-dark); }
 .contact-grid { display: grid; gap: 2rem; }
 .form { background: var(--paper); border: 1px solid var(--line); border-radius: 0; padding: 1.3rem; box-shadow: 0 8px 24px rgba(194, 24, 91, 0.08); }
 /* The booking form gets a stronger pink than the rest of the page, so it stands out */
-#book-form { background: #FBD5E3; border: 2px solid var(--soap-deep); box-shadow: 0 12px 30px rgba(194, 24, 91, 0.18); }
+#book-form { background: #FBD5E3; border: 0; box-shadow: 0 12px 30px rgba(194, 24, 91, 0.18); }
 #book-form .option, #book-form .book-total { background: var(--paper); }
 #book-form .option:hover { background: var(--soft); }
 #book-form .option:has(input:checked) { background: var(--tint); }
