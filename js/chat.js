@@ -9,7 +9,8 @@
   if (!box) return;
   box.hidden = false;
 
-  var toggle = box.querySelector("[data-chat-toggle]");
+  var openers = document.querySelectorAll("[data-open-chat]");
+  var lastOpener = null;
   var panel = box.querySelector(".chat-panel");
   var log = box.querySelector("[data-chat-log]");
   var chips = box.querySelector("[data-chat-chips]");
@@ -139,23 +140,24 @@
     return true;
   }
 
-  function open() {
+  function setExpanded(v) { openers.forEach(function (b) { b.setAttribute("aria-expanded", v); }); }
+  function open(e) {
+    lastOpener = e && e.currentTarget && e.currentTarget.focus ? e.currentTarget : null;
     panel.hidden = false;
-    toggle.setAttribute("aria-expanded", "true");
+    setExpanded("true");
     log.scrollTop = log.scrollHeight;
     if (!input.disabled) input.focus();
     window.dispatchEvent(new Event("gizmo:wave"));
   }
   function close() {
     panel.hidden = true;
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.focus();
+    setExpanded("false");
+    (lastOpener || openers[0] || document.body).focus();
   }
-  toggle.addEventListener("click", open);
   box.querySelector("[data-chat-close]").addEventListener("click", close);
   panel.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
   window.addEventListener("gizmo:ask", open);   // clicking Gizmo opens the chat
-  document.querySelectorAll("[data-open-chat]").forEach(function (b) { b.addEventListener("click", open); });
+  openers.forEach(function (b) { b.addEventListener("click", open); });
   atLimit();
 
   function ask(q) {

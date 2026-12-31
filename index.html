@@ -342,7 +342,7 @@
       <span class="eyebrow">Got a question?</span>
       <h2 id="gizmo-h">Ask Gizmo for help</h2>
       <p>Gizmo is our robot helper. Ask him about prices, what&rsquo;s included, extras or how booking works, and he&rsquo;ll answer straight away.</p>
-      <button class="btn btn-primary" type="button" data-open-chat>Start chat with Gizmo</button>
+      <button class="btn btn-primary" type="button" data-open-chat aria-controls="chat-panel" aria-expanded="false">Start chat with Gizmo</button>
     </div>
   </div>
 </section>
@@ -360,10 +360,6 @@
 </footer>
 
 <div class="chat" data-chat hidden>
-  <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel" aria-label="Start chat with Gizmo" data-chat-toggle>
-    <img src="img/gizmo-face.webp" width="56" height="56" alt="">
-    <span>Start chat</span>
-  </button>
   <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" hidden>
     <header class="chat-head">
       <img src="img/gizmo-face.webp" width="40" height="40" alt="">
