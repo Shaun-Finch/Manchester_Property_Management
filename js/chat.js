@@ -107,7 +107,7 @@
     if (/kitchen/.test(q))
       return "In the kitchen we clean worktops, splashbacks and tiles, cupboards and drawers inside and out, the hob, extractor hood and the outside of appliances. We descale the sink and taps and mop the floor. The oven is an extra, £45.";
     if (/bath|shower|toilet|limescale/.test(q))
-      return "In the bathroom we clean the toilet, bath, shower and basin, remove limescale from taps, screens and tiles, and clean mirrors, cabinets and the extractor fan cover. Then we mop the floor.";
+      return "Every bathroom in the property is always included, whatever the size. In each one we clean the toilet, bath, shower and basin, remove limescale from taps, screens and tiles, and clean mirrors, cabinets and the extractor fan cover. Then we mop the floor.";
     if (/window/.test(q))
       return "We clean windows on the inside, plus the sills and frames.";
     if (/include|what do you (do|clean)|checklist|deep clean|bedroom|living/.test(q))
