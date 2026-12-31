@@ -96,7 +96,6 @@ a:hover { color: var(--brand-dark); }
 .video-controls button { min-height: 44px; padding: 0.4rem 0.85rem; font: inherit; font-size: 0.9rem; font-weight: 800; color: #fff; background: rgba(46, 34, 48, 0.78); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 0; cursor: pointer; }
 .video-controls button:hover { background: rgba(46, 34, 48, 0.95); }
 .video-controls button:focus-visible { outline-color: #fff; }
-.hero-video figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--mute); }
 /* Ask Gizmo for help, at the bottom of the page: a still image first, then the live 3D Gizmo once he's loaded */
 .gizmo-grid { display: grid; gap: 1.5rem; align-items: center; justify-items: center; text-align: center; }
 .gizmo-text { max-width: 34rem; }
